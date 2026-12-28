@@ -33,15 +33,26 @@ copy.onclick=async()=>{
  const txt=copy.firstElementChild;txt.textContent=ok?t('已复制 ✓','Copied ✓','복사 완료 ✓'):t('请复制选中地址','Copy selection','선택한 주소 복사');
  clearTimeout(copyTimer);copyTimer=setTimeout(()=>txt.textContent=txt.dataset.t.split('|')[l],1800)
 };
-let focusDelay;
+let focusDelay,jumpRetry;
+function cancelJumpRetry(){clearTimeout(jumpRetry)}
+for(const event of ['pointerdown','touchmove','wheel','keydown','popstate']){
+ window.addEventListener(event,cancelJumpRetry,{passive:true,capture:true})
+}
 function jumpTo(id,instant=false){
- clearTimeout(focusDelay);
+ clearTimeout(focusDelay);cancelJumpRetry();
  menuState(false);if(reader.open)leave();
  const section=$(id);if(!section)return;
  if(section.matches('details.featureJob')){section.open=true;if(!instant)section.querySelector('summary').focus({preventScroll:true})}
  if(location.hash!==id)deepLink(id,'push');
  if(history.state?.work)history.replaceState({},'',location.href);
- section.scrollIntoView({behavior:paused||instant?'instant':'smooth',block:'start'});
+ const startY=scrollY,animate=!paused&&!instant;
+ section.scrollIntoView({behavior:animate?'smooth':'instant',block:'start'});
+ // WebKit can drop the first smooth scroll while restoring the page after a dialog.
+ // Retry only a jump that never moved, and yield to any new input.
+ if(animate)jumpRetry=setTimeout(()=>{
+  if(location.hash===id&&scrollY===startY&&!reader.open&&!lab.open)
+   section.scrollIntoView({behavior:'instant',block:'start'})
+ },320);
  if(id==='#projects'&&!instant)focusDelay=setTimeout(()=>{if(!reader.open&&scrollY>=H*.93&&scrollY<H*1.32)toggle.focus({preventScroll:true})},paused?30:940)
 }
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();jumpTo(a.hash)}));
