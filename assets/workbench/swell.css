@@ -1,0 +1,121 @@
+/* One ribbon, refracted by the covers. */
+#tide{inset:0;position:absolute;pointer-events:none;width:100%;height:100%;mask-image:linear-gradient(transparent 18%,#000 36%,#000 69%,transparent 90%)}
+.flat #tide{display:none}
+#belt .poster{
+ --tone:color-mix(in srgb,var(--tint) 21%,#f4f2ff 79%);
+ background:
+ radial-gradient(ellipse 84% 41% at var(--glint,55%) 0%,#fff9,transparent),
+ radial-gradient(ellipse at 98% 82%,#ffdac54a,transparent 60%),
+ linear-gradient(143deg,#ffffff99 0%,color-mix(in srgb,var(--tone) 73%,transparent) 32%,color-mix(in srgb,var(--tone) 30%,transparent) 65%,#f5edffcd 93%);
+ box-shadow:0 1px 2px #59478720,0 18px 42px -12px #51498838,0 2px 18px #5f62a009,inset 0 0 0 1.3px #ffffffdf,inset 0 0 22px #fff8;
+ border-radius:calc(var(--size)*.059);color:var(--ink);
+}
+#belt .poster:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(117deg,transparent calc(var(--glint) - 29%),#ffffff27 var(--glint),transparent calc(var(--glint) + 17%));
+ box-shadow:inset 0 1px 0 #fff,inset -1px -2px 1px #fff6}
+#belt .poster small{font-size:3.28cqw;display:flex;align-items:center;gap:3.2cqw;top:6%;left:7.25%;color:#454360;letter-spacing:.055em;background:none;padding:0}
+.poster small span{font-size:3.8cqw;color:#6347e4;display:flex;align-items:center;gap:3.2cqw}
+.poster small span:after{content:'';height:1px;background:currentColor;width:9cqw;opacity:.78}
+#belt .poster b{left:7.25%;bottom:6.3%;font-size:6.9cqw;color:var(--ink)}
+.poster>.arrow{width:7cqw;height:7cqw;bottom:6.2%;right:6.3%;color:var(--purple);opacity:0;transition:opacity .28s,translate .44s var(--ease)}
+.poster[aria-current=true]>.arrow{opacity:1}
+.poster:hover>.arrow{translate:1cqw -1cqw}
+#belt .poster.tower b{font-size:6.05cqw}
+#belt .poster img{filter:drop-shadow(0 4.5cqw 3.6cqw #251f4936) saturate(.87)}
+#belt .hub img{width:138%;height:138%;top:46%}
+#belt .tower img{height:68%;top:49%}
+#belt .loop img{height:66%;transform:rotate(-7deg)}
+#belt .software img{width:101%;left:55%;border:2px solid #fff;transform:perspective(440px) rotateY(-16deg) rotateZ(3deg)}
+#belt .bali img{width:63%;height:69%;border-radius:50%;top:49%;transform:rotate(13deg);border:1.4px solid white;box-shadow:0 0 0 2.5cqw #ffffff4f}
+#belt .valueArt i{background:#f6f5ff3f;border-color:#4631d4ab}
+#belt .valueArt i:last-child{background:linear-gradient(130deg,#e4c9fa,#645bea 84%)}
+#belt .orbit svg{color:#5648d3}
+#belt .orbit strong{color:var(--ink);font-weight:500}
+.based{color:var(--text);font-size:clamp(15px,1.17vw,21px);margin:2em 0 0}
+#timeline{margin-top:5svh}
+/* The horizon sits behind the board and the text. */
+#about{
+ background:linear-gradient(180deg,#f8f8fc 0%,#f8f8fc00 27%),
+ radial-gradient(ellipse 42% 36% at 55% 67%,#fff6db 0%,#ffe6dd75 51%,transparent 90%),
+ linear-gradient(180deg,#dee4fa 0%,#e6e2f9 38%,#f4e5ed 60%,#ffe7da 70%,#c9e3f7 78%,#7fc4d3 100%);
+ min-height:100svh;padding:calc(var(--head) + 3svh) 10vw 27svh;align-items:center;
+}
+.coastal header{background:#f5f5fc36;backdrop-filter:blur(10px)}
+#coast{grid-template-columns:1.2fr 1fr;align-items:center}
+.seaCopy{align-self:center}
+.seaCopy h2{font-size:min(7.8vw,11.6svh)}
+.seaCopy p{margin:1.45em 0;max-width:min(39vw,27em);color:#353755}
+.seaCopy p strong{display:inline-block;color:var(--ink);font-size:1.09em;line-height:1;font-weight:600;letter-spacing:-.03em}
+
+#measure,.seaLite{inset:auto 0 0;height:43%;width:100%;z-index:0;mask-image:none}
+#surf{box-shadow:0 4px 30px #4132710a}
+@media(max-width:760px) and (orientation:portrait){
+ #about{padding:calc(var(--head) + 2.6svh) var(--g) 25svh;display:block}
+ #coast h2{font-size:min(13.8vw,7.55svh)}
+ .seaCopy p{font-size:clamp(14px,3.7vw,18px);margin:1.12em 0;max-width:29em}
+ #measure,.seaLite{height:32%}
+ .based{margin-top:1.35em}
+ #belt .poster small{font-size:4cqw}
+}
+@media(max-width:760px) and (orientation:landscape){
+ #about{padding:var(--head) var(--g) 23svh}
+ #coast{display:grid}
+ .seaCopy h2{font-size:11svh}.seaCopy p{font-size:12px;margin:.8em 0;max-width:45vw}
+}
+#belt .poster b{left:calc(7.25% + var(--right)*13% + var(--far)*6%);white-space:nowrap}
+#belt .poster small{left:calc(7.25% + var(--far)*9%)}
+#belt .poster.tower b{font-size:calc(6.15cqw - var(--far)*.62cqw)}
+#belt .poster.software img{width:91%;left:53%}
+#about:before{content:'';position:absolute;bottom:var(--sun-y,40%);left:var(--sun-x,54%);translate:-50% 50%;width:clamp(40px,6.6svh,88px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fffefa 45%,#fffdf1ee 65%,#fff0);box-shadow:0 0 34px 18px #fff8dd,0 4px 100px 28px #ffd6945e;pointer-events:none;filter:blur(1.4px)}
+@media(max-width:760px) and (orientation:portrait){
+ #about{background:linear-gradient(180deg,#f8f8fc 0%,#f8f8fc00 32%),radial-gradient(ellipse 60% 31% at 26% 74%,#fff5e3 4%,transparent 98%),linear-gradient(180deg,#dfe4fb 0%,#e9e5fa 44%,#fde5e5 68%,#ffe6dc 78%,#aad3f0 87%,#7bc1dc 100%)}
+ #about:before{width:min(10vw,5svh)}
+}
+
+.seaLite{position:absolute;pointer-events:none}
+@media(max-width:355px){
+ .brand{font-size:18px;white-space:nowrap}.utils{gap:6px}.langs button{width:25px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #coast .seaCopy h2{font-size:10svh}
+ #coast .seaCopy h2 br{display:none}
+ #coast .seaCopy p{max-width:44vw;margin:.75em 0;font-size:12px;line-height:1.45}
+}
+
+#measure{position:absolute;visibility:hidden;pointer-events:none}
+#ocean{position:absolute;inset:0;height:100%;width:100%;pointer-events:none;z-index:1}
+
+#coast{pointer-events:none}
+#coast .seaCopy{pointer-events:auto}
+#surf{touch-action:none}
+
+.seaLite{top:auto;bottom:0}
+
+#coast{position:static}
+#coast figure{
+ position:absolute;left:0;top:0;margin:0;border:0;border-radius:0;box-shadow:none;
+ width:328px;height:275px;aspect-ratio:auto;overflow:visible;transform-origin:0 0;
+ pointer-events:none;z-index:2;will-change:transform
+}
+#surfer{position:absolute;width:404px;height:380px;left:-38px;top:-38px;display:block}
+
+.backupDeck{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+@media(max-width:760px) and (orientation:portrait){#measure,.seaLite{height:37%}}
+/* Put the thumb below the breaking section on phones. */
+@media(max-width:760px) and (orientation:portrait){
+ #coast .seaCopy{position:static}
+ #coast .seaCopy>:not(button){position:relative;z-index:3}
+ #surf{
+  position:absolute;z-index:4;left:50%;translate:-50% 0;
+  bottom:max(3.6svh,calc(env(safe-area-inset-bottom,0px) + 12px));
+  white-space:nowrap;box-shadow:inset 0 0 0 1px #ffffff69,0 4px 18px #06244e49
+ }
+ .seaCopy p{line-height:1.62}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:755px),
+       (max-width:760px) and (orientation:portrait) and (min-aspect-ratio:2/3){
+ #coast h2{font-size:min(13.2vw,7.34svh);white-space:nowrap}
+ #coast h2 br{display:none}
+ #coast .seaCopy p{margin:.78em 0;font-size:14px;line-height:1.48;max-width:100%}
+ #about{padding-top:calc(var(--head) + 1.84svh)}
+}

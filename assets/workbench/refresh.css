@@ -1,0 +1,49 @@
+#probes{z-index:1;isolation:isolate}
+#probes button:after{top:0;left:0;z-index:0;pointer-events:none}
+#probes b,#probes button:before{z-index:2}
+#shutLab:focus:not(:focus-visible){outline:none}
+
+#reel #tide{mask-image:linear-gradient(transparent 12%,black 29%,black 70%,transparent 90%)}
+#experience{background:linear-gradient(transparent,#f8f8fc 12%,#f8f8fc)}
+#timeline summary{grid-template-columns:18% 24% 1fr 35px;padding:clamp(24px,3.5svh,54px) 0}
+#timeline .what{font-weight:500;font-size:clamp(18px,1.57vw,31px);line-height:1.45;letter-spacing:-.015em;text-wrap:pretty}
+#timeline .what small{display:block;font:400 clamp(13px,1vw,18px)/1.65 Archivo,sans-serif;letter-spacing:0;color:#585773;margin-top:6px}
+#timeline .when{font-size:clamp(12px,1vw,18px);color:#585773}
+#timeline summary b{font-size:clamp(32px,3.8vw,75px)}
+#timeline .careerBody{padding:0 5% 3.9svh 42%}
+#timeline .careerBody p{padding:0;max-width:43em;text-wrap:pretty}
+#timeline .careerBody p+p{margin-top:.7em}
+.jobLinks{margin-top:1em;display:flex;gap:6px 24px;flex-wrap:wrap}
+.jobLinks button{color:var(--purple);font-size:14px}
+#experience .based{max-width:58em;line-height:1.83;font-size:clamp(16px,1.35vw,25px)}
+@media(max-width:1090px){
+ #timeline summary{grid-template-columns:32% 1fr 22px;grid-template-rows:auto auto;gap:5px 0}
+ #timeline .when{grid-column:1;grid-row:1}
+ #timeline summary b{grid-column:1;grid-row:2}
+ #timeline .what{grid-column:2;grid-row:1/3}#timeline summary i{grid-row:1/3;grid-column:3}
+ #timeline .careerBody{padding-left:32%}
+}
+@media(max-width:760px){
+ #timeline summary{grid-template-columns:1fr 20px;gap:5px;padding:22px 0}
+ #timeline .what{grid-column:1/-1;grid-row:3;font-size:17px;margin:8px 0 0}
+ #timeline .what small{font-size:13px}
+ #timeline summary i{grid-column:2;grid-row:1/3}
+ #timeline .careerBody{padding:0 0 24px}
+ #experience .based{font-size:15px;margin-top:15px}
+}
+.bioLine{color:#62617a;margin-top:1em;font-size:clamp(12px,1vw,18px)}
+#reel .payDial,#reel .paperStudy{position:absolute;display:flex;flex-direction:column}
+#reel .payDial{inset:7% 0 auto;aspect-ratio:1;justify-content:center;align-items:center;border-radius:50%;background:conic-gradient(from -130deg,#7c54eb,#6b66ff calc(.68turn * var(--fraction)),#99d8ff calc(1turn * var(--fraction)),#ffffff9c 0);box-shadow:inset 2px 2px 2px #fff9,0 25px 60px -24px #3b1f9e65;transform:perspective(48em) rotateY(-14deg) rotateX(9deg)}
+.dialInside{width:85%;height:85%;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 70% 0,#fff,#f1efff 76%,#e1e1ff);box-shadow:0 1px 14px #32237724,inset 1px 1px 3px #fff}
+.dialInside em,.dialInside label,.paperStudy em,#taskCaption{font:4.3cqw/1.35 Mono,sans-serif;letter-spacing:.07em;color:#483888}
+.dialInside strong{font-weight:500;line-height:1.18;letter-spacing:-.075em;text-indent:-.05em;font-variant-numeric:tabular-nums}
+.dialInside label{font-size:4cqw}
+#reel .paperStudy{top:7%;left:10%;width:80%;height:86%;background:linear-gradient(104deg,#eae3ff,#fff 12%,#fffefa 68%,#f8f5fd);border-radius:1.3cqw 2.7cqw 2.7cqw 1.3cqw;transform:perspective(700px) rotateY(-17deg) rotateZ(-5deg);box-shadow:1px 2px 0 #a4a1bb,4px 4px 0 #edeaff,5px 6px 0 #ae9ded,8px 9px 0 #7354d2,0 17px 32px #38266138;align-items:flex-start;padding:9cqw 6cqw 8cqw 9cqw}
+#reel .paperStudy:before{content:'';position:absolute;left:4cqw;top:0;height:100%;border-left:1px solid #a198c657}
+.paperStudy em{font-size:3.8cqw}
+.paperStudy div:not(.compBars){font-size:14.1cqw;line-height:.92;letter-spacing:-.075em;font-weight:600;margin-top:7cqw}
+#reel .paperStudy .compBars{display:grid;margin-top:7cqw;grid-template-columns:17% 1fr;width:100%;gap:1.9cqw;align-items:center;font:3.9cqw Mono}
+.compBars i{border-radius:.75cqw;width:90%;height:5cqw;background:linear-gradient(80deg,#403bb2,#8076ff);transform-origin:0 50%;transition:scale .3s}
+.compBars i:last-child{background:linear-gradient(80deg,#ec8896,#ffbe94);scale:var(--ratio) 1}
+#reel #belt .paperStudy #taskCaption{position:static;display:block;color:#4e456d;font-size:3.66cqw;margin-top:auto}
+#taskSample{font-weight:600;font-size:10cqw;letter-spacing:-.06em;line-height:1.1}

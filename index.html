@@ -1,3 +1,375 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eeeafa">
+<title>Joy’s Workbench — Joy Zhou 周维</title>
+<meta name="description" content="周维 Joy Zhou，企业 AI 产品负责人。在依图把定制项目做成三大主营产品线之一，在联想主导 ThinkCentre X Tower 从产品定义到全球上市。">
+<link rel="stylesheet" href="assets/workbench/style.css">
+<link rel="stylesheet" href="assets/workbench/cases.css">
+<link rel="stylesheet" href="assets/workbench/small.css">
+<link rel="stylesheet" href="assets/workbench/swell.css">
+<link rel="stylesheet" href="assets/workbench/inside.css">
+<link rel="stylesheet" href="assets/workbench/refresh.css">
+<link rel="stylesheet" href="assets/workbench/continuity.css">
+<link rel="stylesheet" href="assets/workbench/portfolio.css"></head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="signet" viewBox="0 0 52 36"><path d="M2 26C14 26 15 5 27 5H49L27 30H48M4 31C16 31 18 13 27 13H31" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="wave" viewBox="0 0 46 24"><path d="M1 16C11 16 12 4 21 4S25 16 33 16Q39 16 45 9M1 22C11 22 12 10 21 10S25 22 33 22Q39 22 45 15" stroke="currentColor" fill="none" stroke-width="2"/></symbol>
+</svg>
+<div class="wash"><canvas id="fluid"></canvas></div>
+<header>
+<a href="#home" class="brand" aria-label="Joy Zhou"><svg><use href="#signet"/></svg>Joy Zhou<span>.</span></a>
+<nav id="nav"><a href="#projects"><span data-t="作品|Work|프로젝트">作品</span></a><a href="#experience"><span data-t="经历|Career|경력">经历</span></a><a href="#about"><span data-t="冲浪|Surf|서핑">冲浪</span></a><a href="#contact"><span data-t="联系|Contact|연락처">联系</span></a></nav>
+<div class="utils">
+<div class="langs"><button lang="zh" data-lang="zh">中</button><button lang="en" data-lang="en">EN</button><button lang="ko" data-lang="ko">한</button></div>
+<button class="ring" id="motion" aria-pressed="false"><svg viewBox="0 0 20 20" class="pause"><path d="M7 4v12m6-12v12" stroke="currentColor" stroke-width="2.4"/></svg><svg viewBox="0 0 20 20" class="play"><path fill="currentColor" d="M6 3v14l11-7Z"/></svg></button>
+<button class="ring" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i></button>
+</div></header>
+<main id="home">
+<section id="track">
+<div id="projects"></div>
+<div id="pin">
+<canvas id="wakes" aria-hidden="true"></canvas>
+<div id="real" aria-hidden="true"></div>
+<canvas id="cloud" aria-hidden="true"></canvas>
+<div id="hero">
+<div class="intro">
+<div class="role"><i></i><span data-t="周维　/　企业 AI 产品负责人|Joy Zhou　/　Enterprise AI Product Lead|저우웨이　/　기업용 AI 제품 리드">周维　/　企业 AI 产品负责人</span></div>
+<h1>Joy’s<br>Workbench<span>.</span></h1>
+<p class="introStory">
+<strong><span data-t="我把 AI 做成客户愿意买、团队能规模化交付的产品。|I build AI products customers will pay for and teams can deliver at scale.|기업이 기꺼이 비용을 내는 AI 제품을 만들고 공급 규모를 키웁니다.">我把 AI 做成客户愿意买、团队能规模化交付的产品。</span></strong>
+<a href="#yitu"><span data-t="在依图，我把定制项目做成了三大主营产品线之一。|I built one of Yitu’s three core product lines.|이투의 3대 주력 제품군 중 하나를 키웠습니다.">在依图，我把定制项目做成了三大主营产品线之一。</span></a>
+<a href="#lenovo"><span data-t="在联想，我主导 X Tower 从产品定义到全球上市。|I took Lenovo’s X Tower from idea to global launch.|레노버 X Tower 기획과 글로벌 출시를 이끌었습니다.">在联想，我主导 X Tower 从产品定义到全球上市。</span></a>
+</p>
+<div class="actions"><a class="cta" href="#projects"><span data-t="浏览作品|Explore work|프로젝트 보기">浏览作品</span><svg class="arrow down"><use href="#arr"/></svg></a><a class="plain cv" download="Joy-Zhou-CV.pdf" href="Joy-Zhou-CV.pdf"><span data-t="下载简历|CV in Chinese|중문 이력서">下载简历</span><svg class="arrow" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+</div>
+<div id="hubStage" aria-hidden="true" hidden><div id="assembly"></div></div>
+<button id="touch" type="button" aria-describedby="touchHint"></button>
+<div id="hubGuides" role="group" hidden><svg aria-hidden="true"></svg></div>
+<div id="partDot" hidden aria-hidden="true"></div>
+<div id="componentNote" aria-live="polite" aria-atomic="true" hidden><canvas id="detailGlass" width="222" height="222" aria-hidden="true"></canvas><div><strong id="partName"></strong><span id="partUse"></span></div></div>
+<div class="hint"><svg viewBox="0 0 28 18"><path d="M5 5 1 9l4 4m18-8 4 4-4 4M2 9h6m12 0h6" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="14" cy="9" r="3.4" fill="currentColor"/></svg><span id="touchHint"></span></div>
+<div class="deckControl">
+<button id="object" class="openName"><small>01 / 03</small><strong>Sensor Hub</strong><svg class="arrow ur"><use href="#arr"/></svg></button>
+<button type="button" id="hubToggle" aria-expanded="false" aria-controls="hubStage hubGuides componentNote">
+<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 5-5 5 5 5M1.5 10h6"/><path d="m13.5 5 5 5-5 5m5-5h-6"/></svg><span></span>
+</button>
+<button class="ring" id="pa"><svg class="arrow left"><use href="#arr"/></svg></button><button class="ring" id="na"><svg class="arrow"><use href="#arr"/></svg></button>
+</div>
+</div>
+<section id="reel" inert>
+<div class="gHead"><div><div class="mono"><svg><use href="#wave"/></svg><span data-t="精选作品|Selected work|주요 프로젝트">精选作品</span> <span id="workNum"></span></div><h2>In rotation<span>.</span></h2></div>
+<button class="switch" id="changeView" aria-pressed="false"><svg viewBox="0 0 22 18"><path d="M1 3h20M1 9h20M1 15h20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span></span></button></div>
+<canvas id="tide" aria-hidden="true"></canvas>
+<div id="belt" role="group"></div>
+<div id="under">
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title data-i18n="s15e8e47ffac9">Joy Zhou | Hardware, Software &amp; AI Solutions</title><meta content="Joy Zhou leads complete hardware and software products from definition to launch, connecting AI solutions, user experience, and business value. Explore projects and 15+ years of experience." data-i18n-content="s7fd4635730b9" name="description"/><link href="assets/fonts.css" rel="stylesheet"/><link href="assets/i18n.css" rel="stylesheet"/><link href="assets/ambient.css" rel="stylesheet"/><link href="assets/brand.css" rel="stylesheet"/></head><body class="ambient-home portfolio"><div aria-hidden="true" class="portfolio-field"><canvas class="portfolio-fluid" data-fluid="background"></canvas><div class="portfolio-veil"></div></div><a class="skip-link" data-i18n="s0a4470d64e9d" href="#main">Skip to content</a><header class="nav"><div class="nav-inner"><a aria-label="Joy Zhou" class="brand" href="index.html">Joy Zhou<span aria-hidden="true">.</span></a><nav aria-label="Main navigation" class="nav-links" data-i18n-aria-label="sefd197f3fce4"><a data-i18n="ambient.projects" href="index.html#projects">Projects</a><a data-i18n="refine.experience" href="index.html#experience">Experience</a><a data-i18n="ambient.about" href="index.html#about">About</a><a data-i18n="s8963b0f409c3" href="cv.html">CV</a><a data-i18n="sb37456c4530b" href="index.html#contact">Contact</a></nav></div></header><main id="main"><section aria-labelledby="hero-title" class="water-hero editorial-hero"><div class="hero-content editorial-intro"><p class="hero-intro" data-i18n="ambient.hero.role">Hardware &amp; Software Products · AI Solutions</p><h1 data-i18n="ambient.hero.title" id="hero-title">Hardware. Software.<br/><span>AI, made tangible.</span></h1><p class="hero-description" data-i18n="ambient.hero.body">I’m Joy Zhou. I lead complete hardware and software products from definition to launch, connecting AI capabilities, user experience, and business value.</p><div class="hero-actions"><a class="pill-link" data-i18n="ambient.hero.link" href="#projects">Explore projects <span aria-hidden="true">↗</span></a><a class="text-link hero-cv" data-i18n="s8963b0f409c3" href="cv.html">CV</a></div></div></section><section aria-labelledby="projects-heading" class="projects-section page-width" id="projects"><span aria-hidden="true" class="legacy-anchor" id="latest"></span><span aria-hidden="true" class="legacy-anchor" id="work"></span><header class="projects-heading" data-enter=""><h2 data-i18n="ambient.projects.heading" id="projects-heading">Selected work.</h2><p data-i18n="ambient.projects.intro">Product definition, hardware, software, and AI solutions. The work, and my role behind it.</p></header><nav aria-label="Projects" class="project-index" data-i18n-aria-label="ambient.projects"><a href="#turbo">AI Turbo Engine<span aria-hidden="true">↘</span></a><a href="#case">ThinkCentre X Tower / Sensor Hub<span aria-hidden="true">↘</span></a><a href="#ai-client">AI Client<span aria-hidden="true">↘</span></a><a href="#practice">Decision Case<span aria-hidden="true">↘</span></a></nav><article class="project-chapter chapter-turbo project-feature" id="turbo"><div class="chapter-copy feature-heading" data-enter=""><p class="project-name">AI Turbo Engine</p><h3 class="chapter-title" data-i18n="ambient.turbo.title">From product plan.<br/><span>To first use.</span></h3><div class="feature-summary"><p class="chapter-description" data-i18n="ambient.turbo.body">My scope spans product planning, feature definition, UI/UX, and onboarding for an adaptive PC software experience.</p><p class="project-meta" data-i18n="ambient.turbo.status">Software experience · Interactive prototype</p><a class="text-link" data-i18n="ambient.turbo.link" href="ai-turbo-engine.html">Inside AI Turbo Engine <span aria-hidden="true">↗</span></a></div></div><figure class="prototype-preview"><div class="prototype-stage"><iframe data-i18n-title="editorial.preview.title" height="840" loading="lazy" sandbox="allow-same-origin" scrolling="no" src="assets/work/turbo-v14/cover.html" tabindex="-1" title="AI Turbo Engine onboarding design, reviewed v14" width="1440"></iframe></div><figcaption><span><span data-i18n="editorial.preview.caption">AI Turbo Engine · Onboarding design</span><small data-i18n="editorial.preview.note">Original interface in English</small></span></figcaption></figure></article><article class="project-chapter chapter-hardware project-feature" id="case"><div class="hardware-scene hardware-pair-stage hardware-editorial" data-enter=""><div class="hardware-pair"><div class="product-object object-tower"><img alt="ThinkCentre X Tower" height="622" loading="lazy" src="assets/work/thinkcentre-x-tower.png" width="687"/><span>ThinkCentre X Tower</span></div><div class="product-object object-sensor"><img alt="Sensor Hub" data-i18n-alt="sdf3fed688e04" height="418" loading="lazy" src="assets/work/sensor.png" width="274"/><span>Sensor Hub</span></div></div></div><div class="chapter-copy feature-heading" data-enter=""><p class="project-name">ThinkCentre X Tower / Sensor Hub</p><h3 class="chapter-title" data-i18n="ambient.sensor.title">Hardware. Software.<br/><span>One complete product.</span></h3><div class="feature-summary"><p class="chapter-description" data-i18n="ambient.sensor.body">My role connects 0-to-1 product definition with hardware–software experiences and an enterprise AI solution story.</p><p class="project-meta" data-i18n="ambient.sensor.status">Integrated hardware + software · Product case</p><a class="text-link" data-i18n="ambient.sensor.link" href="product-case.html">Explore the product case <span aria-hidden="true">↗</span></a></div></div></article><article class="architecture-chapter architecture-statement" id="ai-client"><div class="architecture-intro" data-enter=""><p class="project-name">AI Client / Solution Architecture</p><h3 class="statement-title" data-i18n="ambient.ai.title">From customer tasks.<br/><span>To a working solution.</span></h3><p class="chapter-description" data-i18n="ambient.ai.body">I translate customer workflows into architecture, connecting models, software, hardware, and compute with scenario validation.</p><div class="architecture-foot"><p class="project-meta" data-i18n="ambient.ai.status">Solution architecture · Scenario validation · Whitepaper structure</p><a class="text-link" data-i18n="ambient.ai.link" href="current-work.html#ai-client">Explore the approach <span aria-hidden="true">↗</span></a></div></div></article><article class="practice-chapter" id="practice"><div class="chapter-copy" data-enter=""><p class="project-name">Decision Case / Product Practice</p><h3 class="chapter-title" data-i18n="ambient.practice.title">Better decisions.<br/><span>A stronger product team.</span></h3><p class="chapter-description" data-i18n="ambient.practice.body">I develop reusable decision workflows, extend the team’s hardware strengths into software product practice, and explore developer needs through DCP.</p><p class="project-meta" data-i18n="ambient.practice.status">Workflow design · Research &amp; exploration</p><a class="text-link" data-i18n="ambient.practice.link" href="current-work.html#practice">Explore product practice <span aria-hidden="true">↗</span></a></div><div class="decision-scene" data-enter=""><button aria-label="Enlarge Decision Case workspace design" class="project-screen" data-caption="Decision Case · Product workflow design" data-i18n-aria-label="s3a2ccc5321ed" data-i18n-data-caption="s634dcd6b6bce" data-preview="assets/work/decision-case.png"><img alt="Decision Case workspace" data-i18n-alt="s577cb27b9e64" height="902" loading="lazy" src="assets/work/decision-case.png" width="1366"/><span aria-hidden="true">↗</span></button></div></article></section><section class="career-section page-width" id="experience"><header class="career-heading"><h2 data-i18n="refine.experience.title">Experience &amp; impact.</h2><p data-i18n="refine.experience.intro">15+ years across intelligent hardware, AI platforms, global launches, and enterprise customers.</p></header><div class="career-ledger"><article class="career-entry"><div class="career-identity"><span class="career-date" data-i18n="refine.lenovo.date">2021 — Present</span><h3>Lenovo</h3></div><div class="career-story"><h4 data-i18n="refine.lenovo.role">Hardware &amp; software products / AI solutions</h4><p data-i18n="refine.lenovo.body">Global desktop and AIPC planning, portfolio and lifecycle ownership. Led 0-to-1 product definition for ThinkCentre X Tower and Sensor Hub; expanded into AI Turbo Engine and AI Client solutions.</p></div><div class="career-evidence"><div><strong>20+</strong><span data-i18n="refine.launches">Products launched</span></div><div><strong>30%</strong><span data-i18n="refine.growth">YoY shipment growth</span></div></div></article><article class="career-entry"><div class="career-identity"><span class="career-date">2017 — 2021</span><h3>Yitu Technology</h3></div><div class="career-story"><h4 data-i18n="refine.yitu.role">Senior AI Product Manager</h4><p data-i18n="refine.yitu.body">Built a video-image data platform from 0 to 1, standardizing project-based AI capability into one of the company’s three main product lines.</p></div><div class="career-evidence"><div><strong>0 → 1</strong><span data-i18n="refine.platform">AI platform productization</span></div></div></article><article class="career-entry"><div class="career-identity"><span class="career-date">2014 — 2016</span><h3>Tencent</h3></div><div class="career-story"><h4 data-i18n="refine.tencent.role">Overseas Project Manager · Lightspeed Studio</h4><p data-i18n="refine.tencent.body">Led the Korea launch of WeFire across localization, version planning, R&amp;D coordination, delivery, and operations analysis.</p></div><div class="career-evidence"><div><strong>#5</strong><span data-i18n="refine.rank">Google Play Korea grossing rank</span></div></div></article><article class="career-entry"><div class="career-identity"><span class="career-date">2011 — 2014</span><h3>Samsung / Baidu</h3></div><div class="career-story"><h4 data-i18n="refine.early.role">Commercialization &amp; industry customers</h4><p data-i18n="refine.early.body">Samsung Security Systems and Baidu LBS KA: enterprise solutions, security integration, key accounts, and nationwide campaigns.</p></div></article></div><a class="text-link" data-i18n="refine.career.link" href="cv.html#experience">Full career story <span aria-hidden="true">↗</span></a></section><section class="about-section page-width" id="about"><div class="about-statement" data-enter=""><h2 data-i18n="ambient.about.title">How I work.<br/><span>Across the whole product.</span></h2><p data-i18n="ambient.about.body">I bring hardware, software, AI, and go-to-market decisions into one product direction. These disciplines inform each other throughout the lifecycle.</p></div><div class="about-columns personal-capabilities"><article class="capability-column"><h3 data-i18n="ambient.about.sw">End-to-end hardware &amp; software products</h3><p data-i18n="ambient.about.sw.body">Product portfolio, hardware definition, features, interfaces, and UI/UX. I connect engineering, onboarding, launch, and market feedback through the full product lifecycle.</p></article><article class="capability-column"><h3 data-i18n="ambient.about.ai">AI solution architecture</h3><p data-i18n="ambient.about.ai.body">Customer tasks, model fit, performance, and cost. I connect architecture, scenario validation, whitepaper structure, and customer-facing materials.</p></article></div><div class="about-links"><a class="text-link" data-i18n="s8963b0f409c3" href="cv.html" id="cv">CV</a><a class="text-link" data-i18n="sb3bd0b5a7049" href="cv.html#experience" id="resume">Resume</a></div></section><section class="personal-note page-width"><div class="personal-note-copy"><p class="project-name" data-i18n="editorial.surf.label">Beyond work</p><h2 data-i18n="editorial.surf.body">Surfing in Bali is part of my life beyond work.</h2></div><figure class="off-clock personal-portrait"><div class="surf-scene"><img alt="Surfing illustration" class="surf-layer surf-wave" data-i18n-alt="ambient.surf.alt" fetchpriority="high" height="1264" loading="eager" src="assets/surfer.png" width="848"/><img alt="" aria-hidden="true" class="surf-layer surf-board" height="1264" loading="eager" src="assets/surfer.png" width="848"/><img alt="" aria-hidden="true" class="surf-layer surf-person" height="1264" loading="eager" src="assets/surfer.png" width="848"/><canvas aria-hidden="true" class="surf-fluid" data-fluid="surf"></canvas><div aria-hidden="true" class="surf-grade"></div></div></figure></section><section class="contact-section page-width" data-enter="" id="contact"><h2 data-i18n="ambient.contact.title">Let’s build<br/><span>what comes next.</span></h2><a class="contact-email" href="mailto:joyzhou123@gmail.com">joyzhou123@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-secondary"><a href="https://www.linkedin.com/in/joyzhou123/" rel="noopener" target="_blank">LinkedIn ↗</a><a href="tel:+8618611601820">+86 18611601820</a></div></section></main><footer class="ambient-footer page-width"><a class="brand" href="index.html">Joy Zhou.</a><span data-i18n="sf45a1a9bd291">Software · Hardware · AI Solutions</span></footer><button aria-pressed="false" class="site-motion-control" data-i18n="ambient.motion.pause" data-motion-toggle="" hidden="" type="button">Pause motion</button><script src="assets/showcase.js"></script><script src="assets/i18n/en.js"></script><script src="assets/i18n/zh.js"></script><script src="assets/i18n/ko.js"></script><script src="assets/i18n.js"></script><script src="assets/holo-fluid.js"></script><script src="assets/portfolio-motion.js"></script><script src="assets/portfolio-preview.js"></script></body></html>
+<button id="open" aria-live="polite"><b class="sr"></b><span id="workPitch"></span><svg class="arrow ur"><use href="#arr"/></svg></button>
+<div id="dots"></div>
+</div>
+<div class="slideArrows"><button class="ring" id="back"><svg class="arrow left"><use href="#arr"/></svg></button><button class="ring" id="forward"><svg class="arrow"><use href="#arr"/></svg></button></div>
+<div id="index" hidden></div>
+</section>
+</div>
+</section>
+<section id="experience" class="page">
+<div class="mono"><svg><use href="#wave"/></svg><span data-t="工作经历|Experience|경력">工作经历</span> &nbsp; / &nbsp; 2011 — <span data-t="至今|Now|현재">至今</span></div>
+<div class="wideTitle"><h2>On the job<span>.</span></h2><a class="plain cv" download="Joy-Zhou-CV.pdf"><span data-t="下载中文简历|CV in Chinese|중문 이력서">下载中文简历</span> <span>PDF</span><svg class="arrow down"><use href="#arr"/></svg></a></div>
+<div class="careerLead">
+<div><h3><span data-t="做企业 AI，我会从第二个客户<br>倒推第一版产品该做什么。|I design the first release with the second customer in mind.|기업용 AI의 첫 버전을 기획할 때 두 번째 고객부터 생각합니다.">做企业 AI，我会从第二个客户<br>倒推第一版产品该做什么。</span></h3>
+<p class="based"><span data-t="在依图，我把不同项目反复要做的数据接入、存储和调用独立成平台。客户有不同的预算和流程，售前却可以用同一张表算硬件用量，交付团队也有了统一的验收标准。|At Yitu I turned the data services our projects shared into a platform. Customer budgets and workflows differed, but sales engineers could size the hardware with one worksheet and delivery teams had one set of acceptance criteria.|이투에서는 프로젝트마다 필요한 데이터 수집·저장·조회 기능을 플랫폼으로 만들었습니다. 고객마다 예산과 업무 방식은 달라도 기술 영업팀은 같은 산정표로 장비 수량을 계산하고 구축팀은 공통 검수 기준을 쓸 수 있게 됐습니다.">在依图，我把不同项目反复要做的数据接入、存储和调用独立成平台。客户有不同的预算和流程，售前却可以用同一张表算硬件用量，交付团队也有了统一的验收标准。</span></p>
+<p class="based"><span data-t="在联想，我主导了 ThinkCentre X Tower 从定义到全球上市。我主张用尽可能小的台式机箱，满足成本敏感的进阶用户在本地跑模型和做微调的需求。最终方案支持按需选配第二张显卡。我还自己写了两款工具，帮客户算清楚买什么配置、什么时候值得买。|I led ThinkCentre X Tower from definition to global launch at Lenovo. For advanced AI users watching their budget, I proposed the smallest practical desktop for their local workloads. The final design offers an optional second GPU. I also built two tools to help customers decide what to buy and when it pays off.|레노버에서 ThinkCentre X Tower의 기획부터 글로벌 출시까지 이끌었습니다. 비용에 민감한 AI 고급 사용자가 로컬에서 실행할 작업을 기준으로 본체를 최대한 작게 만들자고 제안했습니다. 출시 제품은 두 번째 GPU를 선택할 수 있습니다. 사양과 투자 회수 시점을 계산하는 도구 두 가지도 직접 개발했습니다.">在联想，我主导了 ThinkCentre X Tower 从定义到全球上市。我主张用尽可能小的台式机箱，满足成本敏感的进阶用户在本地跑模型和做微调的需求。最终方案支持按需选配第二张显卡。我还自己写了两款工具，帮客户算清楚买什么配置、什么时候值得买。</span></p>
+</div>
+<div class="careerIndex">
+<a href="#lenovo"><span class="companyTag">Lenovo<svg class="arrow down" aria-hidden="true"><use href="#arr"/></svg></span><b><span data-t="20 余款机型上市|20+ desktop launches|데스크톱 20여 종 출시">20 余款机型上市</span></b><span><span data-t="我负责的产品组合出货量同比增长 30%|Shipments in my portfolio grew 30% year over year|담당 제품군 출하량 전년 대비 30% 증가">我负责的产品组合出货量同比增长 30%</span></span></a>
+<a href="#yitu"><span class="companyTag">Yitu<svg class="arrow down" aria-hidden="true"><use href="#arr"/></svg></span><b><span data-t="三大主营产品线之一|One of three core product lines|3대 주력 제품군 중 하나">三大主营产品线之一</span></b><span><span data-t="我从零搭建的视频图像数据平台|The video and image data platform I built from scratch|처음부터 기획한 영상·이미지 데이터 플랫폼">我从零搭建的视频图像数据平台</span></span></a>
+</div>
+</div>
+<p class="bioLine"><span data-t="北京　/　韩国汉阳大学　/　中文、英语、韩语　/　曾组建并管理 8 人跨国运营团队|Beijing　/　Hanyang University　/　Mandarin, English, Korean　/　Built and led an eight-person international operations team|베이징　/　한양대학교　/　중국어, 영어, 한국어　/　8명 규모의 다국적 운영팀 구성 및 관리 경험">北京　/　韩国汉阳大学　/　中文、英语、韩语　/　曾组建并管理 8 人跨国运营团队</span></p>
+<div id="timeline"><details class="featureJob" id="lenovo" open>
+ <summary>
+  <span class="when">2021.07 — <span data-t="至今|Present|현재">至今</span></span><b>Lenovo</b>
+  <span class="what"><span data-t="企业 AI 的需求，哪些值得做进硬件？|Which AI capabilities justify a hardware commitment?|AI PC에 어떤 비용을 미리 투자할 것인가">企业 AI 的需求，哪些值得做进硬件？</span>
+  <small><span data-t="全球商用与消费台式机规划　·　统筹自研 AI 客户端软件组合|Global desktop planning · First-party AI software portfolio|글로벌 기업용·소비자용 데스크톱 기획 및 자체 AI 소프트웨어 총괄">全球商用与消费台式机规划　·　统筹自研 AI 客户端软件组合</span></small></span><i></i>
+ </summary>
+ <div class="careerBody">
+  <section class="decision">
+   <div><div class="decisionTopic"><span>01</span> ThinkCentre X Tower</div><h4><span data-t="先满足本地 AI 的算力需求，机箱能做多小？|How small could we go and still run the workload?|로컬 AI 작업에 필요한 성능을 갖추면서 본체를 얼마나 줄일 수 있을까?">先满足本地 AI 的算力需求，机箱能做多小？</span></h4></div>
+   <div>
+   <p><span data-t="我主张把 X Tower 做给对成本敏感的进阶 AI 用户。他们要在本地跑模型、做微调，但每个人需要的算力不同。我的目标是用尽可能小的台式机箱满足这些任务，让用户按自己的负载决定要不要为第二张显卡付费。|I wanted X Tower to serve advanced AI users who watch their budgets. They run and fine-tune models locally, but their workloads vary. I proposed keeping the chassis as small as those jobs would allow and letting the workload determine whether a second GPU was worth the cost.|X Tower의 핵심 고객으로 비용에 민감한 AI 고급 사용자를 제안했습니다. 로컬에서 모델을 실행하고 미세 조정하더라도 필요한 연산량은 다릅니다. 작업에 필요한 성능을 충족하면서 본체를 최대한 작게 만들고, 두 번째 GPU 비용은 사용자가 필요에 따라 선택하게 하는 것이 목표였습니다.">我主张把 X Tower 做给对成本敏感的进阶 AI 用户。他们要在本地跑模型、做微调，但每个人需要的算力不同。我的目标是用尽可能小的台式机箱满足这些任务，让用户按自己的负载决定要不要为第二张显卡付费。</span></p>
+   <p><span data-t="显卡可以选配，空间和散热却要在第一版机箱里解决。我和研发一起评估模型负载、双卡布局和桌下进风条件。最终，34 升机箱保留了双卡扩展能力，采用垂直风道。我主导了产品从定义到全球上市的全过程，联想在 CES 2026 发布了 X Tower。|The second GPU was optional. Its space and cooling requirements had to be addressed from day one. Engineering and I assessed model workloads, dual-GPU clearance and under-desk airflow. The resulting 34-litre tower supports two GPUs and uses vertical airflow. I led the product from definition to global launch, with its debut at CES 2026.|두 번째 GPU는 선택 사양이지만 설치 공간과 냉각은 처음부터 설계해야 했습니다. 개발팀과 모델 부하, 듀얼 GPU 배치, 책상 아래 흡기 조건을 검토해 34L 본체에 듀얼 GPU 확장 구조와 수직 통풍로를 적용했습니다. 기획부터 글로벌 출시까지 주도했고 CES 2026에서 제품을 공개했습니다.">显卡可以选配，空间和散热却要在第一版机箱里解决。我和研发一起评估模型负载、双卡布局和桌下进风条件。最终，34 升机箱保留了双卡扩展能力，采用垂直风道。我主导了产品从定义到全球上市的全过程，联想在 CES 2026 发布了 X Tower。</span></p>
+   <div class="jobLinks"><button class="plain" data-work="1"><span data-t="看 X Tower 的设计取舍|See the X Tower design|X Tower 설계 보기">看 X Tower 的设计取舍</span> ↗</button></div></div>
+  </section>
+  <section class="decision">
+   <div><div class="decisionTopic"><span>02</span> <span data-t="全球产品组合|Global portfolio|글로벌 제품군">全球产品组合</span></div><h4><span data-t="保留影响购买的配置差异，把能共用的部件合并。|What drives a purchase, and what can models share?|구매를 결정짓는 사양과 공용화할 부품을 구분했습니다.">保留影响购买的配置差异，把能共用的部件合并。</span></h4></div>
+   <div>
+   <p><span data-t="各地渠道要的配置不同，多开一种部件，采购和备货就多一份工作。我根据细分市场份额、竞品变化和供应商路线调整机型定位与换代时间，再和区域销售确认哪些配置需要分档，和研发、供应链及代工厂逐项核对物料清单，推动跨机型共用平台和部件。|Every regional configuration added sourcing and inventory work. I used segment share, competitor moves and supplier plans to adjust positioning and refresh timing. I worked with regional sales on which tiers to keep, then reviewed bills of materials with engineering, supply chain and manufacturing partners to share platforms and parts.|지역별 사양이 늘 때마다 조달과 재고 부담도 커집니다. 시장 점유율, 경쟁 제품, 공급사 계획에 따라 제품별 포지셔닝과 교체 시기를 조정했습니다. 지역 영업팀과 차별화할 사양을 정한 뒤 개발·공급망·제조 파트너와 부품 목록을 검토해 플랫폼과 부품을 공용화했습니다.">各地渠道要的配置不同，多开一种部件，采购和备货就多一份工作。我根据细分市场份额、竞品变化和供应商路线调整机型定位与换代时间，再和区域销售确认哪些配置需要分档，和研发、供应链及代工厂逐项核对物料清单，推动跨机型共用平台和部件。</span></p>
+   <p class="impact"><span data-t="换代后，部件比上一代精简约 30%。我负责的产品组合有 20 余款机型上市，出货量同比增长 30%。|We used approximately 30% fewer components than in the prior generation. Across my desktop portfolio, over 20 models launched and shipments grew 30% year over year.|이전 세대 대비 부품을 약 30% 줄였습니다. 담당 제품군에서 20여 종을 출시했고 출하량은 전년 대비 30% 늘었습니다.">换代后，部件比上一代精简约 30%。我负责的产品组合有 20 余款机型上市，出货量同比增长 30%。</span></p></div>
+  </section>
+  <section class="decision">
+   <div><div class="decisionTopic"><span>03</span> <span>Sensor Hub &amp; AI Turbo Engine</span></div><h4><span data-t="同一套软件，接上不同设备，用户该看到什么？|What should change when someone plugs in a device?|연결한 기기에 따라 어떤 기능을 보여 줄 것인가">同一套软件，接上不同设备，用户该看到什么？</span></h4></div>
+   <div>
+   <p><span data-t="我统筹台式机团队自研的 AI 软件，也负责 Sensor Hub 的软硬件定义。我的做法是让算力调度等通用能力跨机型复用，依赖外设的功能等设备接入再显示。还要看人当时在做什么。比如长按 Sensor Hub，开会时是静音，挂断之后才是唤起 AI。|I coordinate the desktop team’s AI software portfolio and defined Sensor Hub’s hardware and software. Compute scheduling can work across models. Features that need a peripheral appear when it connects. On the Hub, a long press mutes an active call and summons AI once the call ends.|데스크톱 자체 AI 소프트웨어와 Sensor Hub의 하드웨어·소프트웨어를 함께 기획했습니다. 연산 조정은 여러 모델이 공유하되 주변 기기가 필요한 기능은 연결 후에만 표시합니다. 같은 길게 누르기도 통화 중에는 음소거, 통화 후에는 AI 호출로 작동합니다.">我统筹台式机团队自研的 AI 软件，也负责 Sensor Hub 的软硬件定义。我的做法是让算力调度等通用能力跨机型复用，依赖外设的功能等设备接入再显示。还要看人当时在做什么。比如长按 Sensor Hub，开会时是静音，挂断之后才是唤起 AI。</span></p>
+   <p><span data-t="我和各模块产品经理列出每款机型支持的功能，把六类场景做成八页引导原型，和设计、研发一起评审。写销售培训材料时，我从客户已有的摄像头和麦克风讲起，演示这台设备还能替客户省掉哪些操作。Sensor Hub 已在全球市场获得早期订单。|I mapped support by model with the product managers for each module. We reviewed my eight-screen, six-scenario prototype with design and engineering, and I built the sales training materials around customer tasks. Sensor Hub secured early orders in global markets.|모듈별 PM과 기종별 지원 범위를 정하고 여섯 가지 상황을 담은 8화면 시안을 만들어 디자인·개발팀과 검토했습니다. 영업 교육도 고객의 실제 작업에 맞췄습니다. Sensor Hub는 글로벌 시장에서 초기 주문을 받았습니다.">我和各模块产品经理列出每款机型支持的功能，把六类场景做成八页引导原型，和设计、研发一起评审。写销售培训材料时，我从客户已有的摄像头和麦克风讲起，演示这台设备还能替客户省掉哪些操作。Sensor Hub 已在全球市场获得早期订单。</span></p>
+   <div class="jobLinks"><button class="plain" data-work="0"><span data-t="看 Sensor Hub 产品片|Watch Sensor Hub|Sensor Hub 영상">看 Sensor Hub 产品片</span> ↗</button><button class="plain" data-work="2"><span data-t="试用软件引导原型|Try the software prototype|소프트웨어 시안 체험">试用软件引导原型</span> ↗</button></div></div>
+  </section>
+  <section class="decision">
+   <div><div class="decisionTopic"><span>04</span> <span data-t="企业 AI 选型|AI deployment|기업용 AI 도입">企业 AI 选型</span></div><h4><span data-t="客户说要在本地跑大模型，销售该报哪台机器？|How should sales size a PC for a customer’s model?|고객이 원하는 모델에 어떤 기기를 제안할 것인가">客户说要在本地跑大模型，销售该报哪台机器？</span></h4></div>
+   <div>
+   <p><span data-t="讨论模型选型时，我追问了两个条件。模型量化到什么精度？上下文有多长？同一个模型，改动其中一项，或是多几个人同时用，显存需求都会变。我提出让研发的测试表至少覆盖销售选型工具里的这些条件，客户才知道一项测试结果对自己的业务有没有用。|In a sizing review I asked about quantization and context length. Changing either, or adding concurrent users, changes the memory needed for the same model. I asked engineering to include those conditions in the test matrix so customers could compare our results with their own workloads.|사양 검토 회의에서 양자화 정밀도와 문맥 길이를 물었습니다. 같은 모델도 두 조건과 동시 사용자 수에 따라 메모리 요구량이 달라집니다. 고객이 실제 업무와 비교해 볼 수 있도록 테스트 항목에 이 조건을 포함하자고 제안했습니다.">讨论模型选型时，我追问了两个条件。模型量化到什么精度？上下文有多长？同一个模型，改动其中一项，或是多几个人同时用，显存需求都会变。我提出让研发的测试表至少覆盖销售选型工具里的这些条件，客户才知道一项测试结果对自己的业务有没有用。</span></p>
+   <p class="impact"><span data-t="我自己写了两款工具。一个在模型与硬件之间双向选型，覆盖 12 个机型、37 种配置。另一个对比三年的设备、维护和云端费用，反推多少任务搬到本地才值得买。两个原型都完成了内部验证。|I built two prototypes and completed internal validation. One matches models to hardware across 37 configurations and 12 PCs. The other compares three years of hardware, maintenance and cloud costs to find the local workload share needed to break even.|직접 개발한 도구 두 가지 모두 내부 검증을 마쳤습니다. 첫 번째는 12개 모델의 37가지 사양과 AI 모델을 연결합니다. 두 번째는 장비·유지·클라우드 비용을 3년간 비교해 투자 회수에 필요한 로컬 처리 비중을 계산합니다.">我自己写了两款工具。一个在模型与硬件之间双向选型，覆盖 12 个机型、37 种配置。另一个对比三年的设备、维护和云端费用，反推多少任务搬到本地才值得买。两个原型都完成了内部验证。</span></p>
+   <div class="jobLinks"><button class="plain" data-work="3"><span data-t="试算回本条件|Try the break-even calculator|투자 회수 조건 계산">试算回本条件</span> ↗</button><button class="plain" data-work="4"><span data-t="看我如何评估 AI 产出|How I evaluate AI work|AI 결과 평가 방법">看我如何评估 AI 产出</span> ↗</button></div></div>
+  </section>
+ </div>
+</details>
+<details class="featureJob" id="yitu" open>
+ <summary>
+  <span class="when">2017.07 — 2021.06</span><b>Yitu</b>
+  <span class="what"><span data-t="把多个项目共用的数据服务做成公司三大主营产品线之一|A shared data service grew into one of Yitu’s three core product lines|여러 프로젝트의 공통 데이터 기능을 회사 3대 주력 제품군 중 하나로">把多个项目共用的数据服务做成公司三大主营产品线之一</span>
+  <small><span data-t="高级 AI 产品经理　·　视频图像数据库产品负责人　·　人像平台二期升级|Senior AI PM · Video and image database owner · Vision platform upgrade|시니어 AI PM · 영상 데이터베이스 제품 책임자 및 얼굴 인식 플랫폼 고도화">高级 AI 产品经理　·　视频图像数据库产品负责人　·　人像平台二期升级</span></small></span><i></i>
+ </summary>
+ <div class="careerBody">
+  <section class="decision">
+   <div><div class="decisionTopic"><span>01</span> <span data-t="第一版产品|First release|첫 버전">第一版产品</span></div><h4><span data-t="客户的业务流程各不相同，存取数据的需求却很像。|Different workflows shared the same need for data.|고객별 업무는 달라도 데이터 입출력은 비슷했습니다.">客户的业务流程各不相同，存取数据的需求却很像。</span></h4></div>
+   <div>
+   <p><span data-t="我负责从零规划视频图像数据库。和客户做需求调研时，我把各地项目的定制需求放在一起看。上层应用各有各的用法，底下都要接入、存储和调取视频图像。第一版我把范围定在这三件事上，先服务公司已有的应用，按 GA/T 1400 标准设计数据接口。|I owned the video and image database from its first release. Comparing custom requests across customers, I found that different applications all needed to ingest, store and retrieve the same kinds of data. I scoped the first release around those services for Yitu’s existing applications, using GA/T 1400 interfaces.|영상·이미지 데이터베이스 기획을 처음부터 맡았습니다. 지역별 요구를 비교해 보니 상위 앱의 용도는 달라도 데이터 수집·저장·조회는 공통이었습니다. 기존 사내 앱에 먼저 이 세 가지를 제공하고 GA/T 1400 기준에 맞춰 인터페이스를 설계했습니다.">我负责从零规划视频图像数据库。和客户做需求调研时，我把各地项目的定制需求放在一起看。上层应用各有各的用法，底下都要接入、存储和调取视频图像。第一版我把范围定在这三件事上，先服务公司已有的应用，按 GA/T 1400 标准设计数据接口。</span></p>
+   <p><span data-t="之后的版本里，我把多个项目都需要的能力排进标准版。只适用于一家客户的流程，按项目预算单独评估和排期。这样，下一家客户可以直接用已经做好的数据服务。|For later releases I put recurring capabilities on the core roadmap. I scoped customer-specific workflows against each project’s budget and schedule. The next customer could start with the data services we had already built.|이후 여러 고객에게 필요한 기능은 표준 버전에 반영했습니다. 개별 업무 흐름은 프로젝트별 예산과 일정에 따라 따로 검토했습니다. 다음 고객도 기존 데이터 서비스를 그대로 활용할 수 있었습니다.">之后的版本里，我把多个项目都需要的能力排进标准版。只适用于一家客户的流程，按项目预算单独评估和排期。这样，下一家客户可以直接用已经做好的数据服务。</span></p></div>
+  </section>
+  <section class="decision">
+   <div><div class="decisionTopic"><span>02</span> <span data-t="售前与交付|Sales & delivery|기술 영업 및 구축">售前与交付</span></div><h4><span data-t="下一单，售前怎么算设备，项目组拿什么验收？|How would the next team size the deployment and sign it off?|다음 프로젝트의 장비 산정과 검수 기준은 무엇인가">下一单，售前怎么算设备，项目组拿什么验收？</span></h4></div>
+   <div>
+   <p><span data-t="产品范围定下来以后，我把估算硬件用量的公式做成一张计算表，和售前、解决方案团队一起整理标准方案并做培训。客户换了、预算变了，售前有了可以反复使用的配置依据。|I turned the hardware sizing rules into a worksheet and worked with presales and solutions teams on a standard proposal and training. They could use the same sizing method across customers and budgets.|하드웨어 산정식을 계산표로 만들고 기술 영업·솔루션 팀과 표준 제안서와 교육을 준비했습니다. 고객과 예산이 바뀌어도 같은 산정 기준을 쓸 수 있게 됐습니다.">产品范围定下来以后，我把估算硬件用量的公式做成一张计算表，和售前、解决方案团队一起整理标准方案并做培训。客户换了、预算变了，售前有了可以反复使用的配置依据。</span></p>
+   <p><span data-t="在研发端，我负责需求评审和版本排期，把公测、缺陷处理和交付验收的标准衔接起来。公司有了一套从售前估算到现场验收都能沿用的交付办法。|On the engineering side I led requirements reviews and release planning, connecting beta testing and defect resolution to acceptance criteria. Teams now had a repeatable process from the first estimate to customer sign-off.|개발 단계에서는 요구 사항 검토와 출시 일정을 맡아 베타 테스트와 결함 처리, 납품 검수 기준을 정리했습니다. 초기 견적부터 현장 검수까지 재사용할 수 있는 절차를 마련했습니다.">在研发端，我负责需求评审和版本排期，把公测、缺陷处理和交付验收的标准衔接起来。公司有了一套从售前估算到现场验收都能沿用的交付办法。</span></p>
+   <p class="impact"><span data-t="这套最初给内部应用提供数据的产品，后来成为依图三大主营产品线之一。|What started as a data service for internal applications became one of Yitu’s three core product lines.|기존 앱을 지원하던 데이터 서비스가 이투의 3대 주력 제품군 중 하나로 성장했습니다.">这套最初给内部应用提供数据的产品，后来成为依图三大主营产品线之一。</span></p></div>
+  </section>
+  <section class="decision">
+   <div><div class="decisionTopic"><span>03</span> <span data-t="人像平台二期|Vision platform|인식 플랫폼 2단계">人像平台二期</span></div><h4><span data-t="用一线使用数据决定老平台先改哪里。|Usage data shaped the upgrade of a live platform.|기존 플랫폼 개선에 실사용 데이터를 반영했습니다.">用一线使用数据决定老平台先改哪里。</span></h4></div>
+   <div>
+   <p><span data-t="另一款人像平台已经在运行。我负责产品运营和二期规划，一边和承建方逐项确认算法、功能和性能要求，一边根据用户数据和业务调研，重做账号体系、权限划分和操作流程。我协调开发资源，和多家项目参与方确认交付范围，推动团队在 2018 年完成二期升级。|I also ran product operations and planned the second release of an existing facial image platform. I worked with the implementation partner on algorithm, feature and performance requirements, then used usage data and field research to redesign accounts, permissions and workflows. I coordinated engineering and delivery partners through the 2018 upgrade.|운영 중인 얼굴 이미지 플랫폼의 제품 운영과 2단계 기획도 맡았습니다. 구축사와 알고리즘·기능·성능 요구를 확인하고 사용 데이터와 현장 조사에 따라 계정, 권한, 작업 절차를 재설계했습니다. 개발 인력과 여러 참여사의 납품 범위를 조율해 2018년 2단계 개선을 마쳤습니다.">另一款人像平台已经在运行。我负责产品运营和二期规划，一边和承建方逐项确认算法、功能和性能要求，一边根据用户数据和业务调研，重做账号体系、权限划分和操作流程。我协调开发资源，和多家项目参与方确认交付范围，推动团队在 2018 年完成二期升级。</span></p></div>
+  </section>
+ </div>
+</details>
+<details name="career">
+ <summary>
+  <span class="when">2014.12 — 2016.09</span><b>Tencent</b>
+  <span class="what"><span data-t="《全民突击》登上韩国 Google Play 畅销榜第 5 名|WeFire reached No. 5 on Google Play’s top-grossing chart in Korea|〈백발백중〉 한국 구글 플레이 매출 5위 달성">《全民突击》登上韩国 Google Play 畅销榜第 5 名</span>
+  <small><span data-t="光子工作室　·　海外项目经理　·　韩国发行|Lightspeed · International Project Manager, Korea launch|라이트스피드 · 해외 프로젝트 매니저, 한국 출시">光子工作室　·　海外项目经理　·　韩国发行</span></small></span><i></i>
+ </summary>
+ <div class="careerBody">
+  <p><span data-t="我负责《全民突击》韩国发行，对接 Netmarble 和国内研发团队。把本地化需求分成首发必需和后续迭代，协调研发排期与版本交付，上线后再根据运营数据调整优先级。产品登上韩国 Google Play 畅销榜第 5 名。|I led the Korean release of WeFire with Netmarble and Tencent’s development team. I negotiated the launch cut, coordinated builds and used live data to reprioritize changes. The game reached No. 5 on Korea’s Google Play grossing chart.|넷마블 및 중국 개발팀과 〈백발백중〉의 한국 출시를 맡았습니다. 출시 필수 항목과 업데이트 범위를 정하고 운영 지표에 따라 우선순위를 조정했습니다. 한국 구글 플레이 매출 5위에 올랐습니다.">我负责《全民突击》韩国发行，对接 Netmarble 和国内研发团队。把本地化需求分成首发必需和后续迭代，协调研发排期与版本交付，上线后再根据运营数据调整优先级。产品登上韩国 Google Play 畅销榜第 5 名。</span></p>
+  <p><span data-t="同期我也参与《全民超神》的国内运营，产品上线前两个月保持在中国区 App Store 榜单前三。|I also worked on domestic live operations for Quanmin Chaoshen, which stayed in the top three on China’s App Store chart for its first two months.|동시에 중국에서 〈全民超神〉 운영을 담당했습니다. 출시 후 두 달 동안 중국 앱스토어 3위권을 유지했습니다.">同期我也参与《全民超神》的国内运营，产品上线前两个月保持在中国区 App Store 榜单前三。</span></p>
+ </div>
+</details>
+<details name="career">
+ <summary>
+  <span class="when">2014.04 — 2014.12</span><b>Baidu</b>
+  <span class="what"><span data-t="让全国 2,000 家麦当劳一起玩「地图跑酷」|Bringing a map-based running game to 2,000 McDonald’s locations|전국 맥도날드 2,000개 매장에서 열린 지도 달리기 게임">让全国 2,000 家麦当劳一起玩「地图跑酷」</span>
+  <small><span data-t="百度地图大客户经理　·　活动页访问 2,000 万次，分享 50 万次|Key Account Manager, Baidu Maps · 20 million page visits and 500,000 shares|바이두 지도 주요 고객 담당 · 페이지 방문 2,000만 회, 공유 50만 회">百度地图大客户经理　·　活动页访问 2,000 万次，分享 50 万次</span></small></span><i></i>
+ </summary>
+ <div class="careerBody">
+  <p><span data-t="我谈下麦当劳与百度地图的独家合作，把用户所在的位置变成游戏的一部分。线上由地图定位和消息推送触发，线下协调 20 个区域团队，把同一套活动铺进 2,000 家门店。|I negotiated an exclusive McDonald’s partnership. Location and push notifications brought people into the game. I coordinated 20 regional teams to run it in 2,000 restaurants.|맥도날드와 독점 협업을 성사시켰습니다. 지도 위치 정보와 푸시 알림으로 참여를 유도하고 20개 지역팀과 2,000개 매장에 적용했습니다.">我谈下麦当劳与百度地图的独家合作，把用户所在的位置变成游戏的一部分。线上由地图定位和消息推送触发，线下协调 20 个区域团队，把同一套活动铺进 2,000 家门店。</span></p>
+  <p><span data-t="活动页获得 2,000 万次访问，社交媒体曝光 7,000 万次，项目入选百度年度移动营销标杆案例。|The campaign recorded 20 million page visits and 70 million social impressions. Baidu selected it as a mobile marketing case of the year.|이벤트 페이지 방문 2,000만 회, 소셜 미디어 노출 7,000만 회를 기록해 바이두 연간 모바일 마케팅 우수 사례로 선정됐습니다.">活动页获得 2,000 万次访问，社交媒体曝光 7,000 万次，项目入选百度年度移动营销标杆案例。</span></p>
+ </div>
+</details>
+<details name="career">
+ <summary>
+  <span class="when">2011.02 — 2014.03</span><b>Samsung</b>
+  <span class="what"><span data-t="从万科到浦发银行，负责企业安防方案与项目投标|Enterprise security proposals and tenders for property and banking clients|부동산·금융 기업을 위한 보안 솔루션 제안 및 입찰">从万科到浦发银行，负责企业安防方案与项目投标</span>
+  <small><span data-t="安防业务大客户经理　·　政府、地产与银行客户|Key Account Manager, Security Systems · Government, real estate and banking|보안 솔루션 주요 고객 담당 · 공공기관, 부동산, 은행">安防业务大客户经理　·　政府、地产与银行客户</span></small></span><i></i>
+ </summary>
+ <div class="careerBody">
+  <p><span data-t="我负责政府、地产和银行大客户，参与太阳宫大厦等项目投标。客户按现场风险提要求，集成商要设备清单，采购要预算。我把三方的需求写进同一套系统方案，逐项核对配置和报价。|I worked with government, property and banking clients on bids including Sun Palace Tower. I translated site risks into one integration plan, equipment list and budget for customers, integrators and procurement.|정부·부동산·금융 고객을 맡아 타이양궁 빌딩 등 프로젝트 입찰에 참여했습니다. 현장 위험을 시스템 구성과 장비 목록, 견적에 반영했습니다.">我负责政府、地产和银行大客户，参与太阳宫大厦等项目投标。客户按现场风险提要求，集成商要设备清单，采购要预算。我把三方的需求写进同一套系统方案，逐项核对配置和报价。</span></p>
+ </div>
+</details>
+</div>
+</section>
+<section id="about" class="page">
+<div id="coast">
+<div class="seaCopy">
+<div class="mono"><svg><use href="#wave"/></svg>BALI &nbsp; / &nbsp; INDONESIA</div>
+<h2>Gone <br>surfing<span>.</span></h2>
+<p><span data-t="一放假，我就想去巴厘岛冲浪。<br>我用的是一块 <strong>6′10″</strong> 的短板，最喜欢的浪点是 <strong>Airport Left</strong>。|When I have time off, I head to Bali. I ride a <strong>6′10″</strong> shortboard. My favorite break is <strong>Airport Left</strong>.|휴가 때는 발리에서 서핑을 즐겨요. 제가 타는 보드는 <strong>6′10″</strong> 숏보드예요. 가장 좋아하는 서핑 포인트는 <strong>Airport Left</strong>예요.">一放假，我就想去巴厘岛冲浪。<br>我用的是一块 <strong>6′10″</strong> 的短板，最喜欢的浪点是 <strong>Airport Left</strong>。</span></p>
+<button class="cta" id="surf" aria-pressed="false"><svg><use href="#wave"/></svg><span data-t="按住造浪|Hold for a wave|길게 눌러 파도 만들기">按住造浪</span></button>
+</div>
+<figure role="img" aria-label="Joy surfing at Airport Left · 6′10″">
+<canvas id="surfer" aria-hidden="true"></canvas>
+</figure>
+</div>
+<div id="measure" aria-hidden="true"></div><canvas id="ocean" aria-hidden="true"></canvas>
+</section>
+</main>
+<footer id="contact">
+<div><p><span data-t="聊聊你想做的产品。|What are you building?|만들고 싶은 제품 이야기를 들려주세요.">聊聊你想做的产品。</span></p>
+<a href="mailto:joyzhou123@gmail.com" class="mail">joyzhou123@gmail.com<svg class="arrow ur"><use href="#arr"/></svg></a>
+<div class="contactActions"><button id="copy" class="plain"><span data-t="复制邮箱|Copy email|주소 복사">复制邮箱</span></button><a href="https://www.linkedin.com/in/joyzhou123/" target="_blank" rel="noopener noreferrer" class="plain">LinkedIn <svg class="arrow ur"><use href="#arr"/></svg></a><a href="https://github.com/joyzhou123123" target="_blank" rel="noopener noreferrer" class="plain">GitHub <svg class="arrow ur"><use href="#arr"/></svg></a></div></div>
+<a href="#home" class="ring" id="top"><svg class="arrow up"><use href="#arr"/></svg><span class="sr"><span data-t="回到页首|To top|맨 위로">回到页首</span></span></a>
+</footer>
+<dialog id="reader" aria-labelledby="projectName">
+<div class="readerTop"><button id="exit" autofocus><svg class="arrow left"><use href="#arr"/></svg><span data-t="返回|Back|돌아가기">返回</span></button><small id="caseTag"></small><button id="another"><span data-t="下一个|Next|다음">下一个</span> <svg class="arrow"><use href="#arr"/></svg></button></div>
+<article><div class="caseHead"><h2 id="projectName"></h2><p id="caseScope"></p></div>
+<section hidden data-case="hub" class="featureHub">
+<div class="launchFrame">
+ <video id="launch" controls playsinline muted preload="none" poster="assets/workbench/launch-still.jpg" aria-label="Sensor Hub" data-cn="assets/workbench/launch-CN.mp4" data-en="assets/workbench/launch-EN.mp4"></video>
+ <div class="cueRail">
+  <div class="cueTitle"><b><span data-t="产品片|Product film|제품 영상">产品片</span></b><span id="filmEdition"></span></div>
+  <div class="cueList">
+   <button data-start="0"><time>00:00</time><span data-t="连接与供电|One USB-C cable|USB-C 연결">连接与供电</span></button>
+   <button data-start="10"><time>00:10</time><span data-t="语音演示与白板识别|Voice & whiteboard|음성 제어와 화이트보드">语音演示与白板识别</span></button>
+   <button data-start="21"><time>00:21</time><span data-t="通话中长按静音|Hold to mute|길게 눌러 음소거">通话中长按静音</span></button>
+   <button data-start="25"><time>00:25</time><span data-t="手机轻碰传文件|Phone handoff|파일 전송">手机轻碰传文件</span></button>
+   <button data-start="32"><time>00:32</time><span data-t="轻拍两下截屏|Tap twice to capture|두 번 탭해 화면 캡처">轻拍两下截屏</span></button>
+   <button data-start="38"><time>00:38</time><span data-t="通话后长按唤起 AI|Hold to invoke AI|길게 눌러 AI 호출">通话后长按唤起 AI</span></button>
+   <button data-start="45"><time>00:45</time><span data-t="环境感知与用眼提醒|Desk & eye care|환경과 눈 건강">环境感知与用眼提醒</span></button>
+   <button data-start="54"><time>00:54</time><span data-t="感知数据在本机处理|Local processing|PC에서 데이터 처리">感知数据在本机处理</span></button>
+  </div>
+ </div>
+</div>
+<div class="caseSplit hubThinking">
+ <div><div class="kicker"><span data-t="交互定义|Interaction design|인터랙션 설계">交互定义</span></div><h3><span data-t="通话前后，<br>同一个动作有两种含义。|One long press.<br>Two different jobs.|같은 동작이지만<br>상황은 다릅니다.">通话前后，<br>同一个动作有两种含义。</span></h3>
+ <p><span data-t="我负责 Sensor Hub 的软硬件定义和配套软件体验。做这款设备时，我把一场会议拆成几个时刻，逐一确定电脑要知道什么、谁来发出指令、怎么让人确认结果。|I defined the device hardware and software experience. For each moment in a meeting, I mapped what the PC needs to know, which action belongs to the user and how to confirm the result.|기기의 하드웨어와 소프트웨어 경험을 정의했습니다. 회의의 각 순간마다 PC가 알아야 할 정보와 사용자가 결정할 동작, 결과를 확인할 방법을 정리했습니다.">我负责 Sensor Hub 的软硬件定义和配套软件体验。做这款设备时，我把一场会议拆成几个时刻，逐一确定电脑要知道什么、谁来发出指令、怎么让人确认结果。</span></p>
+ <div class="caseLinks"><button class="plain" id="insideLink"><span data-t="看拆解与手势探索原型|Explore the teardown & gesture prototype|분해 영상과 제스처 시안">看拆解与手势探索原型</span><svg class="arrow ur"><use href="#arr"/></svg></button><button class="plain" id="toFilm"><span data-t="看配套软件|Explore the software|소프트웨어 보기">看配套软件</span><svg class="arrow"><use href="#arr"/></svg></button></div></div>
+ <div class="fieldNotes">
+ <div><button class="sceneTime" data-jump="21">▶ 00:21</button><b><span data-t="通话中，先把麦克风关掉|During a call, mute the microphone|통화 중에는 음소거">通话中，先把麦克风关掉</span></b><p><span data-t="人在共享屏幕，静音键却藏在会议窗口里。长按手边的设备就能静音，视线可以留在正在讲的内容上。|At 00:21, screen sharing has put the call controls out of sight. Holding the device mutes the mic without switching windows.|00:21에는 화면 공유로 가려진 회의 창을 찾지 않고 기기를 길게 눌러 음소거합니다.">人在共享屏幕，静音键却藏在会议窗口里。长按手边的设备就能静音，视线可以留在正在讲的内容上。</span></p></div>
+ <div><button class="sceneTime" data-jump="38">▶ 00:38</button><b><span data-t="通话结束，才把长按交给 AI|Once the call ends, call up AI|통화가 끝나면 AI 호출">通话结束，才把长按交给 AI</span></b><p><span data-t="同一个动作变成唤起 AI。软件需要先识别通话状态，才能让一块触控区承担两个用途。|At 00:38 the same press invokes AI. The software has to know the call has ended before it can change what the surface does.|00:38에는 같은 동작으로 AI를 호출합니다. 소프트웨어가 통화 종료를 확인해야 같은 터치 영역이 두 역할을 할 수 있습니다.">同一个动作变成唤起 AI。软件需要先识别通话状态，才能让一块触控区承担两个用途。</span></p></div>
+ <div><b><span data-t="我还想验证的反馈方式|An alternative I prototyped|별도로 검토한 피드백">我还想验证的反馈方式</span></b><p><span data-t="隔空手势没有触感，容易让人反复确认。我在探索原型中让双屏显示麦克风状态，方便和研发、设计一起评审。产品片中演示的是长按。|A mid-air gesture gives no tactile confirmation. I prototyped a mic indicator on the twin displays for design and engineering review. The film shows the press interaction.|공중 제스처는 촉감이 없어 작은 두 화면에 마이크 상태를 표시하는 시안을 만들었습니다. 제품 영상은 길게 누르는 동작을 보여 줍니다.">隔空手势没有触感，容易让人反复确认。我在探索原型中让双屏显示麦克风状态，方便和研发、设计一起评审。产品片中演示的是长按。</span></p></div>
+ </div>
+</div>
+<div class="caseSplit hardwareStudy"><div class="stage hubStage">
+<img src="assets/workbench/hub.webp" id="view" alt="Sensor Hub" draggable="false">
+<div id="angles"><button class="ring" id="angleBack"><svg class="arrow left"><use href="#arr"/></svg></button><small></small><button class="ring" id="angleNext"><svg class="arrow"><use href="#arr"/></svg></button></div>
+</div>
+
+<div><div class="kicker"><span data-t="下一代产品取舍 · 待验证|Next-generation hypothesis|차세대 제품 가설">下一代产品取舍 · 待验证</span></div>
+<h3><span data-t="这项能力，值得单独买一台设备吗？|Does this need a dedicated device?|별도 기기가 필요한 기능일까요?">这项能力，值得单独买一台设备吗？</span></h3>
+<p><span data-t="我会先做一次工位自检实验。清洁工位后，支架偏了，摄像头和麦克风却都显示在线。打开会议预览时，电脑能否在开口前发现人脸出框、选错麦克风？|A cleaner moves the stand. The camera and mic still report that they work. Could a pre-call check catch a face outside the frame or a call using the wrong mic?|청소 후 받침대가 돌아가도 카메라와 마이크는 온라인입니다. 회의 미리보기에서 얼굴이 화면을 벗어나거나 마이크가 잘못 선택된 상황을 미리 찾을 수 있을까요?">我会先做一次工位自检实验。清洁工位后，支架偏了，摄像头和麦克风却都显示在线。打开会议预览时，电脑能否在开口前发现人脸出框、选错麦克风？</span></p>
+<p><span data-t="我的对照组是普通摄像头加麦克风。两组都记录漏报、误报和纠正时间。如果软件就能取得相近效果，我会优先让存量 PC 用上这项能力。|I’d compare the Hub with a standard webcam and mic on missed issues, false alarms and time to correct them. If software performs as well, I’d bring it to existing PCs first.|일반 카메라와 마이크를 대조군으로 두고 누락, 오탐, 수정 시간을 비교합니다. 결과가 비슷하다면 기존 PC용 소프트웨어부터 적용하겠습니다.">我的对照组是普通摄像头加麦克风。两组都记录漏报、误报和纠正时间。如果软件就能取得相近效果，我会优先让存量 PC 用上这项能力。</span></p></div>
+</div></section>
+<section hidden data-case="tower" class="story">
+<div class="gallery stage"><img alt="ThinkCentre X Tower" id="hwPhoto" src="assets/workbench/setup.webp" loading="lazy">
+</div>
+<div class="write">
+<h3><span data-t="本地跑 AI，机箱能做多小？|How small can a local AI desktop be?|로컬 AI용 본체를 얼마나 작게 만들 수 있을까?">本地跑 AI，机箱能做多小？</span></h3>
+<p><span data-t="我主张为成本敏感的进阶 AI 用户做一台尽可能小的台式机。先看他们要在本地跑什么模型、做多大规模的微调，再决定机箱必须容纳什么。最终，同一款机型可以按任务选配一张或两张显卡。|I proposed a compact desktop for advanced AI users on a budget. The models they ran and the fine-tuning they needed set the lower limit on size. A user who needed only one GPU could buy one. Someone who needed two could choose the same tower.|비용에 민감한 AI 고급 사용자를 위해 가능한 한 작은 데스크톱을 제안했습니다. 로컬에서 실행할 모델과 미세 조정 규모를 기준으로 본체 크기를 정했습니다. GPU 한 장으로 충분한 사람도 두 장이 필요한 사람도 같은 모델을 선택할 수 있습니다.">我主张为成本敏感的进阶 AI 用户做一台尽可能小的台式机。先看他们要在本地跑什么模型、做多大规模的微调，再决定机箱必须容纳什么。最终，同一款机型可以按任务选配一张或两张显卡。</span></p>
+<div class="choices" id="hwBtns"><button aria-pressed="true"><span data-t="摆放|Placement|배치">摆放</span></button><button><span data-t="插拔|Ports|단자">插拔</span></button><button><span data-t="散热|Cooling|냉각">散热</span></button></div>
+<p class="liveText" id="hwText" aria-live="polite"></p>
+<a class="plain" target="_blank" rel="noopener noreferrer" href="https://news.lenovo.com/pressroom/press-releases/lenovo-at-ces-2026-smarter-ai-meets-purposeful-business-innovation/"><span data-t="联想 CES 2026 发布资料|Lenovo at CES 2026|레노버 CES 2026 발표">联想 CES 2026 发布资料</span><svg class="arrow ur"><use href="#arr"/></svg></a>
+</div><div class="caseSplit"><div><div class="kicker"><span data-t="企业本地计算 · CES 2026|Local AI · CES 2026|로컬 AI · CES 2026">企业本地计算 · CES 2026</span></div><h3><span data-t="34 升，<br>如何兼顾预算和扩展？|Fitting a choice of GPUs into 34 litres.|34L 안에서 비용과 확장성을 조율한 방법">34 升，<br>如何兼顾预算和扩展？</span></h3><p><span data-t="联想在 CES 2026 公布的方案中，特定配置配合 AI Fusion，支持最高 700 亿参数模型的本地后训练微调。给客户选型时，还要逐项核对模型、精度、上下文和并发量。|At CES 2026 Lenovo announced local post-training fine-tuning for models up to 70B parameters on supported configurations with AI Fusion. A real sizing decision still depends on precision, context length and concurrency.|CES 2026에서 발표한 지원 구성과 AI Fusion을 조합하면 최대 700억 매개변수 모델을 로컬에서 미세 조정할 수 있습니다. 실제 견적에는 정밀도, 문맥 길이와 동시 사용자 수도 필요합니다.">联想在 CES 2026 公布的方案中，特定配置配合 AI Fusion，支持最高 700 亿参数模型的本地后训练微调。给客户选型时，还要逐项核对模型、精度、上下文和并发量。</span></p></div><div class="fieldNotes"><div><b><span data-t="01　算力按需买，扩展空间提前留|01　Buy the compute you need|01　필요한 연산 성능만 구매">01　算力按需买，扩展空间提前留</span></b><p><span data-t="单卡能完成的任务，用户就不必为第二张卡付费。整机团队却得从一开始就按双卡布局评估空间和散热，这决定了机箱能缩到哪里。|Customers could choose one or two GPUs to suit their budget. The engineering team had to allow for two from the outset. Clearance and cooling set a limit on how compact we could make the tower.|고객은 예산에 맞춰 GPU 수를 정합니다. 반면 설계팀은 처음부터 두 장을 기준으로 공간과 발열을 검토해야 합니다. 이 조건이 본체를 줄일 수 있는 한계를 정했습니다.">单卡能完成的任务，用户就不必为第二张卡付费。整机团队却得从一开始就按双卡布局评估空间和散热，这决定了机箱能缩到哪里。</span></p></div><div><b><span data-t="02　机箱缩小后，给散热留出空间|02　Cooling in a compact chassis|02　작은 본체에서 냉각 공간 확보">02　机箱缩小后，给散热留出空间</span></b><p><span data-t="桌腿和相邻主机会挡住侧面进风。我和团队把风道转到垂直方向，顶部进风、底部排风，给显卡扩展留下空间。|A desk leg or neighbouring PC can choke side vents. We routed air from top to bottom, leaving room for GPU expansion.|책상 다리나 다른 본체가 옆을 막는 상황을 고려해 위에서 아래로 공기를 흘리고 GPU 확장 공간을 확보했습니다.">桌腿和相邻主机会挡住侧面进风。我和团队把风道转到垂直方向，顶部进风、底部排风，给显卡扩展留下空间。</span></p></div><div><b><span data-t="03　把日常维护也算进成本|03　Account for upkeep|03　유지보수 비용도 고려했습니다">03　把日常维护也算进成本</span></b><p><span data-t="防尘网要能徒手拆下来，常插拔的接口要在坐着时看得见。它们和算力一起写进产品定义，避免把维护负担留给企业 IT。|Tool-free dust-filter access and visible top ports went into the brief alongside compute capacity. They shape how much help users need from IT after rollout.|먼지 필터는 공구 없이 빼고 자주 쓰는 단자는 앉아서 찾을 수 있도록 했습니다. 배포 이후 IT 지원 부담도 기획에 반영했습니다.">防尘网要能徒手拆下来，常插拔的接口要在坐着时看得见。它们和算力一起写进产品定义，避免把维护负担留给企业 IT。</span></p></div></div></div><button data-related="3" class="plain relation"><span data-t="用我的选型工具算一遍|Try the sizing tools|사양 산정 도구 보기">用我的选型工具算一遍</span> ↗</button></section>
+<section hidden data-case="software" class="story reversed">
+<div class="write">
+<h3><span data-t="从一场会议开始，<br>重新组织六类 AI 功能。|How many settings does a meeting need?|한 번의 회의에 설정이 몇 개나 필요할까요?">从一场会议开始，<br>重新组织六类 AI 功能。</span></h3>
+<p><span data-t="我负责 AI Turbo Engine 的产品规划与交互设计。算法按摄像头、麦克风、传感器分工，用户却只想让对方看清、听清。我把取景和收音放在同一页，让人先看到效果，再决定要不要打开。|I planned AI Turbo Engine and designed its interface. Camera, microphone and sensor features were separate engineering tasks. In a call people want to be seen and heard, so I put framing and audio together and let them preview before enabling either.|AI Turbo Engine의 제품 기획과 인터랙션을 담당했습니다. 사용자는 카메라와 마이크를 따로 설정하기보다 상대에게 잘 보이고 잘 들리기를 원합니다. 구도와 음향을 한 화면에 두고 미리 본 뒤 켜도록 했습니다.">我负责 AI Turbo Engine 的产品规划与交互设计。算法按摄像头、麦克风、传感器分工，用户却只想让对方看清、听清。我把取景和收音放在同一页，让人先看到效果，再决定要不要打开。</span></p>
+<p><span data-t="我把六类使用场景编成八页引导原型，供设计和研发评审。第一次使用可以走完整个流程，熟悉设备的人可以直达需要的功能。|I turned six scenarios into an eight-screen onboarding prototype for design and engineering reviews. New users can follow the sequence or jump straight to a task.|여섯 가지 사용 상황을 여덟 화면으로 구성해 개발·디자인 팀과 검토했습니다. 순서대로 보거나 원하는 기능으로 바로 갈 수 있습니다.">我把六类使用场景编成八页引导原型，供设计和研发评审。第一次使用可以走完整个流程，熟悉设备的人可以直达需要的功能。</span></p>
+<div class="tools"><button id="replay" class="plain"><span id="replayLabel"><span data-t="播放 4 秒原型|Play 4s demo|4초 시연 재생">播放 4 秒原型</span></span><svg class="arrow"><use href="#arr"/></svg></button><button class="plain" id="tour"><span data-t="展开引导流程|View the eight steps|8단계 보기">展开引导流程</span></button></div>
+</div>
+<div class="stage video"><video muted playsinline controls preload="none" id="film" poster="assets/workbench/meeting.webp" src="assets/workbench/meeting.mp4" aria-label="AI Turbo Engine · Auto framing"></video></div>
+<ol class="tourlist" id="tourlist" hidden></ol>
+<div class="caseSplit turboStory"><div><div class="kicker"><span data-t="软件产品规划 · 概念演示|Software planning · Concept demos|소프트웨어 기획 · 콘셉트 시연">软件产品规划 · 概念演示</span></div><h3><span data-t="同一套软件，<br>不同机型该提供什么？|One app, different hardware.|같은 앱, 다른 하드웨어">同一套软件，<br>不同机型该提供什么？</span></h3><p><span data-t="负责台式机 AI 软件组合时，我用三种任务来排优先级。先看现有硬件能做到什么，再决定哪一项需要额外的显卡、传感器或跨设备服务。点击下面的场景，可以看到我的判断。|I used three jobs to prioritise the desktop AI portfolio. I started with existing hardware, then identified where an extra GPU, a sensor or a cross-device service could change the outcome.|세 가지 업무를 기준으로 데스크톱 AI 기능의 우선순위를 정했습니다. 기존 PC가 할 수 있는 일과 GPU, 센서, 기기 연동 서비스가 더 필요한 일을 구분했습니다.">负责台式机 AI 软件组合时，我用三种任务来排优先级。先看现有硬件能做到什么，再决定哪一项需要额外的显卡、传感器或跨设备服务。点击下面的场景，可以看到我的判断。</span></p><div class="choices" id="turboModes"><button><span data-t="算力调度|Compute|연산">算力调度</span></button><button><span data-t="会议体验|Meetings|회의">会议体验</span></button><button><span data-t="跨设备|Handoff|기기 연동">跨设备</span></button></div><p class="liveText" id="turboNote" aria-live="polite"></p></div>
+<div class="turboDemos"><video controls muted playsinline loop preload="metadata" aria-label="Fast" src="assets/workbench/Fast.mp4"></video><video controls muted playsinline loop preload="metadata" aria-label="Immersive" src="assets/workbench/Immersive.mp4"></video><video controls muted playsinline loop preload="metadata" aria-label="Connected" src="assets/workbench/Connected.mp4"></video></div></div></section>
+<section hidden data-case="compute" class="economics">
+<div class="econ-text">
+<h3><span data-t="同一个模型，两张报价单。|One model, two quotes.|같은 모델에 견적이 두 가지인 이유">同一个模型，两张报价单。</span></h3>
+<p><span data-t="一位工程师偶尔查资料，和一个团队同时读长文档，用的可能是同一个模型。上下文长度和并发改变显存需求，使用频率又决定企业能省下多少云费。销售需要把这两笔账一起算。|One engineer doing occasional lookups and a team reading long documents together might use the same model. Context and concurrency change memory needs. Frequency changes the cloud bill that could be avoided.|같은 모델이라도 한 명이 간헐적으로 검색할 때와 팀이 동시에 긴 문서를 읽을 때 필요한 메모리가 다릅니다. 사용 빈도는 줄일 수 있는 클라우드 비용도 바꿉니다.">一位工程师偶尔查资料，和一个团队同时读长文档，用的可能是同一个模型。上下文长度和并发改变显存需求，使用频率又决定企业能省下多少云费。销售需要把这两笔账一起算。</span></p>
+<p><span data-t="我用 AI 辅助编程做了两款销售工具原型，覆盖 12 个机型、37 种配置。既能拿客户现有的机器查可用模型，也能从目标模型反推设备，最后把候选配置带进三年成本比较。|I built two sales prototypes with AI-assisted coding, covering 37 configurations across 12 models. Start with an installed PC or a target model, then compare three-year costs for the shortlist.|AI 코딩 도구로 12개 모델, 37개 구성에 대한 영업 도구 두 가지를 만들었습니다. 보유 PC나 목표 모델에서 출발해 후보별 3년 비용을 비교합니다.">我用 AI 辅助编程做了两款销售工具原型，覆盖 12 个机型、37 种配置。既能拿客户现有的机器查可用模型，也能从目标模型反推设备，最后把候选配置带进三年成本比较。</span></p>
+<div class="tools"><a class="plain" id="sizingLink" rel="noopener noreferrer" target="_blank" href="https://joyzhou123123.github.io/ai-compute-economics-advisor/ai-sizing-tool.html?lang=zh"><span data-t="打开完整测算工具|Full sizing tool|전체 비용 계산기">打开完整测算工具</span><svg class="arrow ur"><use href="#arr"/></svg></a><a class="plain" id="advisorLink" target="_blank" rel="noopener noreferrer" href="https://joyzhou123123.github.io/ai-compute-advisor_V2/?lang=zh"><span data-t="查看模型选型|Match a model|모델 선택 도구">查看模型选型</span><svg class="arrow ur"><use href="#arr"/></svg></a></div>
+</div>
+<div class="lab">
+<div class="lab-top"><b><span data-t="三年成本对比|Three-year costs|3년 비용 비교">三年成本对比</span></b><button id="reset"><span data-t="还原示例|Reset example|예시 초기화">还原示例</span></button></div>
+<div class="answers" aria-live="polite"><div><small><span data-t="预计回本期|Payback|회수 기간">预计回本期</span></small><strong id="answer">12 <em>个月</em></strong></div>
+<div><small id="delta"><span data-t="三年净节省|Net savings in 3 years|3년 순절감액">三年净节省</span></small><strong id="savings">¥36,000</strong></div></div>
+<div class="graph"><div><label><span data-t="全云端|Cloud|클라우드">全云端</span></label><div><i id="barCloud"></i></div><output id="bill1">¥72,000</output></div><div><label><span data-t="混合部署|Hybrid|혼합">混合部署</span></label><div><i id="barMixed"></i></div><output id="bill2">¥36,000</output></div></div>
+<div class="ranges">
+<label><span><span data-t="本地处理比例|Local share|로컬 처리 비율">本地处理比例</span></span><output for="share"></output><input type="range" id="share" min="0" max="100" value="80" step="5"></label>
+<label><span><span data-t="每月云费|Cloud bill / mo|월 클라우드 비용">每月云费</span></span><output for="cloudCost"></output><input type="range" id="cloudCost" min="0" max="8000" step="100" value="2000"></label>
+<label><span><span data-t="整机报价|Hardware|장비 가격">整机报价</span></span><output for="cost"></output><input type="range" id="cost" min="5000" max="75000" value="18000" step="500"></label>
+<label><span><span data-t="每月维护费|Upkeep / mo|월 유지비">每月维护费</span></span><output for="upkeep"></output><input type="range" id="upkeep" min="0" max="2000" value="100" step="50"></label>
+</div>
+<p class="note"><span data-t="人民币示例，假设用量稳定，云费按转移比例减少。实际费用还要核实电力、人力和软件支出。|Example in CNY. Usage stays constant and cloud costs fall proportionally. Verify electricity, staffing and software costs separately.|위안화 예시입니다. 사용량은 일정하고 이전 비율만큼 클라우드 비용이 줄어든다고 가정합니다. 전력·인건비·소프트웨어 비용은 별도로 확인해야 합니다.">人民币示例，假设用量稳定，云费按转移比例减少。实际费用还要核实电力、人力和软件支出。</span></p>
+</div>
+<div class="caseSplit"><div><div class="kicker"><span data-t="采购判断 · 示例测算|Purchase decision · Example|구매 판단 · 예시">采购判断 · 示例测算</span></div><h3><span data-t="什么时候该继续用云？|When should the team stay in the cloud?|언제 클라우드를 유지해야 할까요?">什么时候该继续用云？</span></h3><p><span data-t="企业并不一定能把全部任务搬回本地。有些长文档和复杂任务仍要交给云端的大模型处理。若回本期超过采购周期，再快的机器也未必值得买。|Some jobs still need larger cloud models. If payback exceeds the replacement cycle, faster hardware may not justify the purchase.|일부 작업에는 더 큰 클라우드 모델이 필요합니다. 회수 기간이 교체 주기를 넘는다면 더 빠른 PC도 구매할 이유가 약해집니다.">企业并不一定能把全部任务搬回本地。有些长文档和复杂任务仍要交给云端的大模型处理。若回本期超过采购周期，再快的机器也未必值得买。</span></p><div class="choices" id="computeScenarios"><button data-share="20"><span data-t="少量使用|Occasional|간헐 사용">少量使用</span></button><button data-share="50"><span data-t="各一半|Half local|절반 로컬">各一半</span></button><button data-share="80"><span data-t="本地为主|Mostly local|로컬 중심">本地为主</span></button></div></div>
+<div class="breakEven" aria-live="polite"><span><span data-t="按当前报价，三年内回本至少需要转到本地的比例|Minimum local share for payback in three years|3년 안에 회수하는 데 필요한 최소 로컬 비율">按当前报价，三年内回本至少需要转到本地的比例</span></span><strong id="needShare"></strong><p id="whyShare"></p></div></div></section>
+<section hidden data-case="value" class="story">
+<div class="sheet">
+<div class="sheetTitle"><b><span data-t="每份合格交付的成本|Cost per accepted task|통과 건당 비용">每份合格交付的成本</span></b><span><span data-t="模拟数据|Example|예시">模拟数据</span></span></div>
+<table><thead><tr><th><span data-t="同一批任务|Same tasks|동일 작업">同一批任务</span></th><th><span data-t="原流程|Baseline|기존">原流程</span></th><th><span data-t="AI 辅助|With AI|AI 활용">AI 辅助</span></th></tr></thead>
+<tbody>
+<tr><td><span data-t="处理总量|Submitted|전체">处理总量</span></td><td>100</td><td>100</td></tr>
+<tr><td><span data-t="基础成本|Base cost|기본 비용">基础成本</span></td><td>¥1,000</td><td>¥550</td></tr>
+<tr id="feeRow"><td><span data-t="重试与复核|Retries & review|재시도 및 검수">重试与复核</span></td><td>¥0</td><td>¥300</td></tr>
+<tr><td><span data-t="验收通过|Accepted|통과">验收通过</span></td><td>100</td><td id="acceptedCount">80</td></tr>
+<tr><td><span data-t="每份合格成本|Per accepted task|통과 건당">每份合格成本</span></td><td>¥10.00</td><td id="accepted">¥10.63</td></tr>
+</tbody></table>
+<label class="chk"><input type="checkbox" checked id="reviews"><span data-t="计入重试和人工复核|Include retries and review|재시도 및 검수 비용 포함">计入重试和人工复核</span></label></div>
+<div class="write"><h3><span data-t="AI 的基础成本低了 45%，<br>交付怎么反而贵了？|45% less to run.<br>Costlier to deliver?|기본 비용을 45% 줄였는데 납품 단가는 올랐습니다.">AI 的基础成本低了 45%，<br>交付怎么反而贵了？</span></h3>
+<p><span data-t="我把企业 AI 项目的评估方法写成两套可复用的 Skill 和中英文模板。先约定什么算交付，再让新旧流程处理同一批任务。失败的任务仍然消耗预算，只有验收通过的结果才计入交付量。|I built two reusable skills and bilingual templates for AI evaluations. Agree on acceptance criteria, give both workflows the same tasks and include what failed in the bill. Only accepted outputs count as deliveries.|기업 AI 평가 방식을 두 가지 스킬과 중영문 템플릿으로 만들었습니다. 두 절차에 같은 과제를 주고 실패 비용까지 포함하되 검수를 통과한 결과만 납품으로 계산합니다.">我把企业 AI 项目的评估方法写成两套可复用的 Skill 和中英文模板。先约定什么算交付，再让新旧流程处理同一批任务。失败的任务仍然消耗预算，只有验收通过的结果才计入交付量。</span></p>
+<p id="reviewText" class="liveText" aria-live="polite"></p>
+<a class="plain" href="https://github.com/joyzhou123123/ai-value-white-paper-frame" target="_blank" rel="noopener noreferrer"><span data-t="在 GitHub 查看模板|Explore templates on GitHub|GitHub 템플릿">在 GitHub 查看模板</span><svg class="arrow ur"><use href="#arr"/></svg></a></div><div class="caseSplit"><div><div class="kicker"><span data-t="证据审查 · 示例|Evidence review · Example|근거 검토 · 예시">证据审查 · 示例</span></div><h3><span data-t="多通过几份，结论就变了。|A few more accepted tasks change the result.|통과 건수가 결론을 바꿉니다.">多通过几份，结论就变了。</span></h3><p><span data-t="我把每个结论对应到任务样本、重试记录和复核工时。没有对照数据的收益保留为待验证假设。这个算例把总成本固定下来，只改变验收量，看看什么时候值得推广。|I link each claim to task samples, retries and review time. Benefits without a baseline remain hypotheses. Hold spend fixed below and change the number of accepted tasks to find the tipping point.|각 결론에 과제 표본, 재시도, 검수 시간을 연결합니다. 비교 근거가 없는 효과는 가설로 둡니다. 총비용을 고정하고 통과 건수만 바꿔 보세요.">我把每个结论对应到任务样本、重试记录和复核工时。没有对照数据的收益保留为待验证假设。这个算例把总成本固定下来，只改变验收量，看看什么时候值得推广。</span></p></div>
+<div class="breakEven"><label for="quality"><span data-t="100 份任务中的验收通过数|Accepted out of 100|100건 중 검수 통과">100 份任务中的验收通过数</span></label><strong id="qualityRead">80</strong><input id="quality" type="range" min="1" max="100" value="80"><p id="threshold" aria-live="polite"></p></div></div></section>
+<section hidden data-case="loop" class="story reversed loop">
+<div class="write"><h3><span data-t="今天只走了八分钟，<br>明天还要从头开始吗？|An eight-minute walk should still count.|8분만 걷고 돌아오면 처음부터 다시 해야 할까요?">今天只走了八分钟，<br>明天还要从头开始吗？</span></h3>
+<p><span data-t="我做了一个散步小程序。你可以捡到一颗蓝莓就回家，第二天接着找花尾巴，第三天给小屋挂上一盏星星灯。每次散步留下一个故事，下次出门就有了理由。|I built a walking mini app where a blueberry found on a short walk becomes tomorrow’s clue. Follow it to meet Maple, then bring home a star lamp. The house is a record of your walks.|짧은 산책에서 얻은 블루베리가 다음 날의 단서가 되는 미니 앱을 만들었습니다. 단서를 따라 메이플을 만나고 집에 별등을 걸며 산책을 기록합니다.">我做了一个散步小程序。你可以捡到一颗蓝莓就回家，第二天接着找花尾巴，第三天给小屋挂上一盏星星灯。每次散步留下一个故事，下次出门就有了理由。</span></p>
+<p><span data-t="和朋友一起走，留下的是一张同行照。分享卡里不放位置和轨迹，散步的记忆可以分享，回家的路留给自己。|A shared walk earns a photo together. I kept locations and routes off the share card so people can share a memory without giving away their way home.|친구와 걸으면 함께한 사진이 남습니다. 공유 카드에는 위치와 경로를 넣지 않아 집에 가는 길은 공개되지 않습니다.">和朋友一起走，留下的是一张同行照。分享卡里不放位置和轨迹，散步的记忆可以分享，回家的路留给自己。</span></p>
+<div class="choices" id="walkBtns"><button aria-pressed="true"><span data-t="出发|Start|출발">出发</span></button><button><span data-t="约朋友|Invite|초대">约朋友</span></button><button><span data-t="回家|Home|귀가">回家</span></button></div>
+</div>
+<div class="stage phones">
+<img alt="Loopstead · 出发" loading="lazy" src="assets/workbench/start.webp"><img alt="Loopstead · 约人" loading="lazy" src="assets/workbench/meet.webp"><img alt="Loopstead · 回家" loading="lazy" src="assets/workbench/back.webp">
+</div><div class="caseSplit trialStory"><div class="walkMovie"><video id="walkFilm" playsinline muted controls preload="none" poster="assets/workbench/loop-still.jpg" aria-label="Loopstead R96" src="assets/workbench/loop-3days.mp4"></video></div>
+<div><div class="kicker"><span data-t="三天寻宝回放 · 模拟数据 · 42 秒|Three-day replay · Simulation · 42s|3일간 보물찾기 · 시뮬레이션 · 42초">三天寻宝回放 · 模拟数据 · 42 秒</span></div><h3><span data-t="30 天里，有 27 天<br>枫糖都在烤面包。|The save worked.<br>The home got repetitive.|저장은 성공했지만 집은 단조로웠습니다.">30 天里，有 27 天<br>枫糖都在烤面包。</span></h3><p><span data-t="我用 8 种出行方式各跑了 30 天，共 240 条模拟日记录。重点检查提前折返、定位中断、重复提交时，线索会不会丢，奖励会不会发两次。|I simulated eight walking patterns for 30 days each, producing 240 daily records. I checked early returns, GPS interruptions and duplicate submissions for lost clues and double rewards.|8가지 이동 방식을 30일씩 시뮬레이션해 240일의 기록을 만들었습니다. 조기 귀가, 위치 중단, 중복 제출 때 단서 손실과 중복 보상을 확인했습니다.">我用 8 种出行方式各跑了 30 天，共 240 条模拟日记录。重点检查提前折返、定位中断、重复提交时，线索会不会丢，奖励会不会发两次。</span></p><p><span data-t="在一份连续跑了 30 天的模拟存档里，进度保存正确，回家的情节却几乎每天都一样。下一轮我会优先测试回家时的内容变化。这里测到的是重复度，真实留存还要靠玩家验证。|In one save, Maple was baking bread on 27 of 30 days. Progress persisted but the story barely changed. I’d test more varied homecomings next. Real retention still needs player data.|한 저장 파일에서 30일 중 27일을 메이플이 빵을 굽고 있었습니다. 진행은 유지돼도 이야기는 달라지지 않았습니다. 다음에는 귀가 장면의 다양성을 시험하고 실제 재방문은 이용자 데이터로 확인할 계획입니다.">在一份连续跑了 30 天的模拟存档里，进度保存正确，回家的情节却几乎每天都一样。下一轮我会优先测试回家时的内容变化。这里测到的是重复度，真实留存还要靠玩家验证。</span></p></div></div></section>
+
+</article></dialog>
+<dialog id="inside" aria-labelledby="insideTitle">
+ <div class="labTop">
+  <div><span class="eyelets" aria-hidden="true"><i></i><i></i></span><strong id="insideTitle">Sensor Hub</strong><span class="plate"><span data-t="拆解与交互原型|Teardown & prototype|분해 영상 및 시안">拆解与交互原型</span></span></div>
+  <button id="shutLab" autofocus class="ring" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ </div>
+ <div class="labGrid">
+ <div class="studio">
+  <div class="mechanism">
+   <video id="exploded" preload="metadata" playsinline muted disablepictureinpicture poster="assets/workbench/hub-parts.jpg" src="assets/workbench/hub-inside.mp4" aria-label="Sensor Hub"></video>
+   <div id="probes" hidden>
+    <button style="--x:53.3%;--y:53.1%;--dx:-19%;--dy:19%" data-part="0"><b>ToF</b></button>
+    <button style="--x:52.8%;--y:40.6%;--dx:15%;--dy:-22%" data-part="1"><b><span data-t="摄像头|Camera|카메라">摄像头</span></b></button>
+    <button style="--x:63.3%;--y:59.7%;--dx:6%;--dy:22%" data-part="2"><b>LCD</b></button>
+   </div>
+  </div>
+  <div class="videoBar">
+   <button id="runFilm"><svg viewBox="0 0 20 20"><path d="M5 2L18 10L5 18Z"/></svg></button>
+   <input id="scrub" type="range" min="0" max="233" step="1" value="0" aria-label="Sensor Hub · 0–9.36s">
+   <output id="counter">0.00 / 9.36</output>
+  </div>
+  <div class="cue"><button data-cue="0"><span data-t="重播拆解|Replay|다시 보기">重播拆解</span></button><button data-cue="66"><span data-t="点选部件|Explore parts|부품 선택">点选部件</span></button><button data-cue="107"><span data-t="全部标注|All labels|전체 명칭">全部标注</span></button><button data-cue="150"><span data-t="看组装|Reassemble|조립 보기">看组装</span></button></div>
+ </div>
+ <div class="labCopy">
+  <div class="labChoices"><button data-part="0">01　<span data-t="走近|Approach|접근">走近</span></button><button data-part="1">02　<span data-t="手势|Gesture|손짓">手势</span></button><button data-part="2">03　<span data-t="反馈|Feedback|피드백">反馈</span></button></div>
+  <div id="labStory" aria-live="polite">
+   <small id="labLabel"></small>
+   <h3 id="labQuestion"></h3>
+   <p id="labAnswer"></p>
+  </div>
+  <div class="response">
+   <div class="face"><i></i><i></i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="12" y="4" width="8" height="15" rx="4"/><path d="M8 14a8 8 0 0 0 16 0M16 22v5M11 27h10M4 4l24 24"/></svg></div>
+   <div><small><span data-t="反馈原型|Interaction prototype|반응 프로토타입">反馈原型</span></small><strong id="signal" aria-live="polite"></strong></div>
+   <button id="trySignal"></button>
+  </div>
+  <button id="insideFilm" class="plain"><span data-t="看自动取景实录|See auto framing|자동 프레이밍 보기">看自动取景实录</span><svg class="arrow ur"><use href="#arr"/></svg></button>
+ </div></div>
+</dialog>
+
+<script src="assets/workbench/fluid.js"></script>
+<script src="assets/workbench/data.js"></script>
+<script src="assets/workbench/hub-views.js"></script>
+<script src="assets/workbench/hub.js"></script>
+<script src="assets/workbench/hub-guides.js"></script>
+<script src="assets/workbench/particles.js"></script>
+<script src="assets/workbench/cases.js"></script>
+<script src="assets/workbench/gallery.js"></script>
+<script src="assets/workbench/ride.js"></script>
+<script src="assets/workbench/rider.js"></script>
+<script src="assets/workbench/capture.js"></script>
+<script src="assets/workbench/surfer.js"></script>
+<script src="assets/workbench/sea.js"></script>
+<script src="assets/workbench/inside.js"></script>
+<script src="assets/workbench/portfolio.js"></script>
+<script src="assets/workbench/main.js"></script>
+</body></html>

@@ -1,0 +1,73 @@
+html.inLab{overflow:hidden}
+#inside{box-sizing:border-box;position:fixed;inset:0;width:min(1320px,93vw);margin:auto;padding:0 clamp(20px,3.1vw,54px) clamp(26px,3.7vw,62px);color:var(--ink);border-radius:26px;border:none;max-height:92dvh;max-width:none;background:#fbfbff;box-shadow:0 28px 120px #14123147;overscroll-behavior:contain}
+#inside::backdrop{background:#1814326e;backdrop-filter:blur(18px) saturate(.55)}
+.labTop,.labTop>div,.videoBar,.cue,.labChoices,.response{display:flex;align-items:center}
+.labTop{justify-content:space-between;padding:clamp(16px,3.4vh,38px) 0;position:sticky;top:0;z-index:3;background:#fbfbff}
+.labTop>div{gap:14px}
+.labTop strong{font-size:clamp(25px,2.45vw,40px);letter-spacing:-.065em;line-height:1}
+.eyelets{width:41px;aspect-ratio:1.08;border-radius:37%;background:#1a1830;display:flex;align-items:center;justify-content:center;gap:7px}
+.eyelets i,.face i{border-radius:30px;background:#fff;width:5px;height:12px}
+.plate{font-size:13px;color:var(--text);padding-left:1em;border-left:1px solid var(--line)}
+#shutLab{width:40px;height:40px}
+.labGrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:clamp(20px,3.3vw,70px);align-items:center}
+.mechanism{aspect-ratio:16/9;position:relative;border-radius:18px;overflow:hidden;background:#bfc3c9;isolation:isolate}
+#exploded{width:100%;height:100%;display:block;cursor:pointer;object-fit:cover}
+#probes{position:absolute;inset:0;pointer-events:none}
+#probes button{position:absolute;left:var(--x);top:var(--y);width:0;height:0}
+#probes button:before{content:'';width:12px;height:12px;border-radius:50%;position:absolute;translate:-50% -50%;border:2px solid white;box-shadow:0 0 0 6px #ffffff50,0 0 0 9px #21173226;background:#27223b;pointer-events:auto}
+#probes button[aria-pressed=true]:before{background:#6a41fe;box-shadow:0 0 0 7px #7252ff66,0 0 0 15px #7252ff33}
+#probes b{position:absolute;display:block;white-space:nowrap;color:#14112b;background:white;padding:7px 16px;translate:-50% -50%;font-size:13px;line-height:1.6;letter-spacing:.01em;font-weight:600;border-radius:50px;box-shadow:0 5px 20px #15153224;pointer-events:auto}
+#probes [aria-pressed=true] b{background:var(--purple);color:#fff}
+#probes button:is(:focus-visible,:hover) b{outline:3px solid #fff}
+#probes button:after{position:absolute;content:'';height:1.5px;transform-origin:0 50%;background:white;z-index:-1}
+.mechanism{container-type:inline-size}
+#probes [data-part="0"] b{left:-20cqw;top:11cqw}
+#probes [data-part="1"] b{left:15cqw;top:-11cqw}
+#probes [data-part="2"] b{left:7cqw;top:13cqw}
+#probes [data-part="0"]:after{width:22.82cqw;transform:rotate(151.19deg)}
+#probes [data-part="1"]:after{width:18.6cqw;transform:rotate(-36.25deg)}
+#probes [data-part="2"]:after{width:14.8cqw;transform:rotate(61.7deg)}
+.videoBar{gap:14px;padding:10px 0}
+#runFilm{width:35px;height:35px;border-radius:50%;background:var(--ink);color:white;display:grid;place-items:center}
+#runFilm svg{width:17px;fill:currentColor}
+#scrub{appearance:none;flex:1;min-width:0;cursor:pointer;background:linear-gradient(to right,var(--purple) var(--at,0%),#dcdcea var(--at,0%)) center/100% 4px no-repeat;height:26px;margin:0}
+#scrub::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--purple)}
+#counter,#labLabel{font:12px Mono,monospace}
+.cue{justify-content:space-between;gap:6px;color:var(--text);font-size:14px}
+.cue button{padding:4px 0}
+.cue [aria-pressed=true],.cue button:hover,.labChoices [aria-pressed=true],#labLabel,#insideFilm,#insideLink{color:var(--purple)}
+.labCopy{align-self:stretch;display:flex;flex-direction:column;min-width:0}
+.labChoices{gap:clamp(9px,1.7vw,26px);font-size:14px;border-bottom:1px solid var(--line);margin-bottom:clamp(15px,2.5vh,30px)}
+.labChoices button{padding:6px 0 11px;border-bottom:2px solid transparent;white-space:nowrap}
+.labChoices button[aria-pressed=true]{border-color:currentColor}
+#labLabel{font-size:12px;letter-spacing:.04em}
+#labQuestion{font-size:clamp(27px,2.25vw,40px);line-height:1.22;letter-spacing:-.045em;margin:13px 0 15px;text-wrap:balance}
+#labAnswer{font-size:clamp(15px,1.11vw,19px);color:var(--text);line-height:1.8;margin:0 0 1.5em}
+#labStory{flex:1}
+.response{gap:12px;background:#efecfa;border-radius:16px;padding:16px}
+.response .face{flex:none;display:flex;width:52px;height:49px;align-items:center;justify-content:center;gap:10px;border-radius:36%;background:#201f31}
+.face i{height:16px;background:#b7fff0;transition:transform .32s ease}
+.face.asleep i{transform:rotate(90deg) scale(.44,.69);background:#cfcbec}
+.face svg{width:30px;display:none;color:#ff967e}
+.face.silent svg{display:block}.face.silent i{display:none}
+.response strong,.response small{display:block;line-height:1.45}
+.response strong{font-size:15px;font-weight:600}.response small{font-size:12px;color:#636078}
+#trySignal{margin-left:auto;background:var(--purple);color:#fff;border-radius:40px;padding:10px 14px;font-size:13px;white-space:nowrap}
+#insideFilm{margin-top:15px;font-size:14px}
+@media(max-width:950px){
+ .labGrid{grid-template-columns:minmax(0,1.45fr) minmax(282px,1fr);gap:22px}
+ .response{padding:11px;gap:7px}.response .face{width:40px;height:40px}.response strong{font-size:14px}#trySignal{padding:10px 12px}
+}
+@media(max-width:790px) and (orientation:portrait), (max-width:660px){
+ #inside{width:min(100%,620px);max-height:100dvh;max-width:100%;padding:0 5vw max(18px,env(safe-area-inset-bottom));border-radius:0}
+ .labTop{padding:14px 0}.labTop>div{gap:9px}.eyelets{width:33px}.plate{font-size:12px}
+ .labGrid{display:flex;flex-direction:column;align-items:stretch;gap:15px}
+ .cue{font-size:12px}.labChoices{justify-content:space-between;gap:7px;font-size:13px;margin-bottom:10px}
+ #labQuestion{font-size:24px;margin:7px 0 10px}#labAnswer{font-size:14px;margin-bottom:14px;line-height:1.7}
+ #insideFilm{margin-top:10px}.videoBar{gap:10px;padding:7px 0}#counter{font-size:10px}
+ .mechanism{border-radius:13px}
+}
+@container (max-width:465px){#probes b{font-size:11px;padding:5px 11px}#probes button:before{width:7px;height:7px;border-width:1px}}
+
+#trySignal:hover{background:#5843ce;transform:translateY(-2px)}
+@media(max-width:370px){.plate{display:none}.response small{font-size:10px}.labChoices{font-size:11px}}

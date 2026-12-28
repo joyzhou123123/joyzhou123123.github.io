@@ -1,0 +1,178 @@
+/* Career overview and links to the two featured roles. */
+#experience .wideTitle{margin-bottom:clamp(25px,5svh,72px)}
+.careerLead{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,31%);gap:7vw;align-items:center}
+.careerLead h3{font-size:clamp(26px,2.22vw,44px);line-height:1.4;letter-spacing:-.032em;font-weight:600;max-width:26em}
+#experience .based{margin:.88em 0 0;max-width:45em;color:#45445f;font-size:clamp(16px,1.21vw,22px);line-height:1.87;text-wrap:pretty}
+#timeline .careerBody{padding-left:33%;padding-right:3%}
+#timeline .careerBody p{max-width:45em}
+#timeline .jobLinks{flex-wrap:wrap;row-gap:14px}
+/* Project pages. Use an editorial title line and keep media in view. */
+#reader article{padding-top:clamp(17px,3.2svh,46px)}
+.caseHead{display:flex;gap:18px 4vw;align-items:flex-end;justify-content:space-between;margin:0 0 clamp(24px,4.5svh,65px)}
+#reader #projectName{font-size:clamp(36px,min(5.5vw,8.6svh),108px);line-height:1.02;letter-spacing:-.065em;margin:0;max-width:100%;text-wrap:balance}
+#caseScope{font-size:clamp(14px,1.06vw,20px);line-height:1.5;text-align:right;max-width:32%;margin:0 0 .34em;color:#5c5675}
+#reader article h3{font-size:clamp(25px,2.45vw,50px);line-height:1.35;letter-spacing:-.036em}
+#reader article p:not(#caseScope){font-size:clamp(16px,1.13vw,21px);text-wrap:pretty;line-height:1.85}
+#reader .story,#reader .economics{gap:1.6vw 5vw;max-width:none}
+#reader .tools,.caseLinks{display:flex;flex-wrap:wrap;gap:10px 24px}
+#reader .choices{flex-wrap:wrap;gap:6px 8px}
+#reader .caseLinks .plain,.relation{min-height:44px}
+#reader .caseSplit{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:6.8vw;align-items:start;margin-top:clamp(37px,5vw,96px);padding-top:clamp(36px,4.3vw,80px);border-top:1px solid var(--line)}
+.caseSplit>*{min-width:0}
+.kicker{font-size:clamp(13px,1.02vw,19px);color:var(--purple);margin:0 0 1.3em;font-weight:500}
+.fieldNotes>div+div{padding-top:1.6em;border-top:1px solid var(--line);margin-top:1.6em}
+.fieldNotes b{font-size:clamp(18px,1.45vw,29px);font-weight:600;line-height:1.5;letter-spacing:-.018em}
+.fieldNotes p{margin:.45em 0 0}
+#reader article .relation{grid-column:1/-1;justify-self:end}
+.breakEven{background:linear-gradient(133deg,#ece9fa,#f5f2fb);padding:clamp(21px,2.4vw,44px);border-radius:var(--rad);line-height:1.65}
+.breakEven strong{display:block;font-size:clamp(32px,3.85vw,70px);line-height:1.12;color:var(--purple);letter-spacing:-.04em;margin:.33em 0}
+.breakEven p{margin:1em 0 0}
+#quality{width:100%;accent-color:var(--purple);height:32px;cursor:pointer}
+#turboNote{margin-top:1.28em}
+.turboDemos video{display:block;width:100%;aspect-ratio:4/3;border-radius:var(--rad);object-fit:cover;background:#eeeff3}
+#reader .trialStory{grid-template-columns:.8fr 1fr;align-items:center}
+.walkMovie{display:grid;place-items:center;background:linear-gradient(133deg,#dfddfa,#fcece3);border-radius:var(--rad);padding:clamp(21px,2.4vw,42px)}
+.walkMovie video{display:block;max-height:min(70svh,690px);max-width:100%;border-radius:19px;aspect-ratio:780/1688;box-shadow:0 10px 38px #201b442b}
+#reader.filmCase{background:radial-gradient(ellipse at 78% 4%,#e9e6fd 0,transparent 46%),#f9f9fd}
+.launchFrame{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,23%);align-items:stretch;gap:3vw}
+#launch{display:block;width:100%;aspect-ratio:16/9;align-self:center;background:#0a101a;object-fit:contain;box-shadow:0 20px 50px -25px #1d174a64;border-radius:clamp(8px,1vw,19px);scroll-margin-top:calc(var(--head) + 1em)}
+.cueRail{display:flex;flex-direction:column;min-width:0}
+.cueTitle{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:clamp(10px,1.25vw,23px)}
+.cueTitle b{font-size:clamp(17px,1.3vw,25px);font-weight:600}
+.cueTitle span,.cueList time{font:400 clamp(11px,.9vw,16px) Mono,monospace;color:var(--text)}
+.cueList{display:grid;grid-template-rows:repeat(8,1fr);flex:1}
+.cueList button{border-top:1px solid var(--line);position:relative;display:flex;gap:1.1em;align-items:center;text-align:left;font-size:clamp(14px,1.13vw,23px);min-height:40px;line-height:1.45}
+.cueList button[aria-current=true],.cueList button:hover,.cueList button[aria-current=true] time{color:var(--purple)}
+.cueList button[aria-current=true]{font-weight:600}
+.cueList button[aria-current=true]:before{content:'';position:absolute;inset:-1px 0 auto 0;height:2px;background:currentColor}
+#reader .hardwareStudy{align-items:center}
+#reader .hubThinking{margin-top:clamp(36px,4.5vw,92px)}
+#reader .hubStage{background:linear-gradient(135deg,#e4defb,#fbeae6)}
+@media (max-width:1030px){
+ .careerLead{gap:4vw;grid-template-columns:minmax(0,1fr) minmax(245px,32%)}
+ .careerLead h3 br{display:none}
+ #reader .caseSplit{gap:4vw}
+ #reader #caseScope{max-width:38%}
+ .launchFrame{grid-template-columns:minmax(0,1fr) 215px;gap:21px}
+ .cueList button{font-size:13px;gap:.8em}
+ #timeline .careerBody{padding-left:30%}
+}
+@media (max-width:900px), (max-aspect-ratio:9/10){
+ .launchFrame{grid-template-columns:1fr;gap:24px}
+ .cueList{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:0 3vw}
+ .cueList button{min-height:46px}
+ #reader .caseSplit{grid-template-columns:1fr;gap:22px}
+ .trialStory .walkMovie{order:2}
+ .caseSplit .turboDemos{max-width:600px}
+ .careerLead{grid-template-columns:1fr;gap:22px}
+}
+@media(max-width:760px){
+ .careerLead h3{font-size:clamp(21px,5.65vw,29px)}
+ #experience .based{font-size:15px;line-height:1.73}
+ #timeline .careerBody{padding:0 0 24px}
+ #reader article .caseHead{display:block;margin-bottom:23px}
+ #reader #projectName{font-size:clamp(31px,8.7vw,62px)}
+ #reader #caseScope{text-align:left;max-width:100%;margin-top:9px;font-size:13px}
+ #reader .story,#reader .economics{gap:22px}
+ #reader article p:not(#caseScope){font-size:15px;line-height:1.72}
+ .cueTitle{margin-bottom:12px}
+ .cueList time{font-size:10px}
+ .cueList button{gap:.6em;font-size:clamp(11.5px,3.2vw,15px)}
+ #reader .caseSplit{margin-top:18px;padding-top:28px}
+ #reader .hubThinking{margin-top:20px}
+ #reader .hardwareStudy{margin-top:36px}
+ .caseLinks{gap:0 16px}
+ .fieldNotes>div+div{margin-top:1.2em;padding-top:1.2em}
+ .fieldNotes b{font-size:17px}
+ #reader article .relation{justify-self:start}
+}
+
+.sceneTime{display:block;min-height:36px;font:400 13px Mono,monospace;letter-spacing:.04em;color:var(--purple);margin-bottom:7px}
+.sceneTime:hover{text-decoration:underline}
+#reader .caseHead{flex-wrap:wrap}
+@media(min-width:761px){#reader .caseHead h2{flex:1}}
+@media(max-width:600px) and (orientation:landscape){#componentNote #partUse{font-size:11px}}
+@media(max-width:760px){
+ #experience .wideTitle{margin-bottom:26px}
+ .careerLead h3{font-size:clamp(19px,5.25vw,28px);text-wrap:balance}
+ :lang(zh-CN) .careerLead h3 br{display:block}
+}
+/* Decision stories share the timeline and the existing project reader. */
+#experience .wideTitle h2{font-size:clamp(54px,6.6vw,122px)}
+.careerIndex{border-bottom:1px solid var(--line)}
+.careerIndex a{display:grid;gap:.36em;border-top:1px solid var(--line);padding:clamp(16px,1.48vw,30px) 0;font-size:clamp(14px,1.12vw,20px);color:var(--text);line-height:1.5}
+.companyTag{display:flex;align-items:center;justify-content:space-between;font:500 .85em Mono,monospace;color:var(--purple);letter-spacing:.025em}
+.companyTag .arrow{width:1.62em;height:1.62em;transition:transform .34s var(--ease)}
+.careerIndex a:hover .arrow,.careerIndex a:focus-visible .arrow{transform:translateY(4px)}
+.careerIndex a b{color:var(--ink);font-size:clamp(20px,1.8vw,36px);letter-spacing:-.02em;line-height:1.32;font-weight:600;text-wrap:balance}
+.careerIndex a:hover b,.careerIndex a:focus-visible b{color:var(--purple)}
+#experience .bioLine{margin-top:2em;line-height:1.8;text-wrap:pretty}
+#timeline .featureJob{scroll-margin-top:calc(var(--head) + 1.5svh)}
+.featureJob summary:focus:not(:focus-visible){outline:none}
+#timeline .featureJob[open] summary{color:var(--ink)}
+#timeline .featureJob[open] summary b,#timeline .featureJob[open] summary i{color:var(--purple)}
+#timeline .featureJob .careerBody{padding:0 0 clamp(8px,1.15vw,22px)}
+.decision{display:grid;grid-template-columns:36% minmax(0,1fr);column-gap:6%;padding-block:clamp(24px,2.12vw,42px);border-top:1px solid #3523701b}
+.decisionTopic{display:flex;align-items:baseline;gap:1em;align-self:start;color:#56516d;line-height:1.68;font-size:clamp(15px,1.15vw,23px);font-weight:500}
+.decisionTopic>span:first-child{color:var(--purple);font:400 .87em Mono,monospace;display:inline-flex;align-items:center;gap:1em}
+.decisionTopic>span:first-child:after{content:"";height:1px;width:clamp(26px,3.1vw,76px);background:#8058e886}
+.decision h4{margin:.72em 0 .55em;max-width:17em;font-weight:600;font-size:clamp(19px,1.64vw,34px);line-height:1.48;letter-spacing:-.024em;text-wrap:balance}
+#timeline .decision p{line-height:1.85;max-width:46em;font-size:clamp(15px,1.18vw,23px)}
+#timeline .decision .impact{color:var(--ink);font-weight:600}
+#timeline .decision .jobLinks{margin-top:.65em;gap:0 1.6em}
+#timeline .decision button{font-size:clamp(14px,1.05vw,20px);min-height:42px;line-height:1.55;text-align:left}
+#timeline .decision button:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:1090px){
+ .decision{grid-template-columns:29% minmax(0,1fr);column-gap:3%}
+ .decisionTopic>span:first-child:after{width:14px}
+ .decisionTopic,.decisionTopic>span:first-child{gap:.62em}
+}
+@media(max-width:760px){
+ #experience .wideTitle{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+ #experience .wideTitle h2{font-size:clamp(32px,9.5vw,55px)}
+ #experience .wideTitle .cv{font-size:12px;gap:.4em;margin:0;height:auto;min-height:1.8em}
+ .careerIndex{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+ .careerIndex a{font-size:13px;align-content:start;gap:7px;padding:14px 0 17px}
+ .careerIndex a b{font-size:clamp(16px,4.4vw,22px);line-height:1.42}
+ #experience .bioLine{margin-top:1.5em;font-size:12px}
+ #timeline .featureJob .what{font-size:18px;line-height:1.55}
+ .decision{display:block;padding:22px 0}
+ .decisionTopic{font-size:13px;margin-bottom:10px}
+ .decisionTopic{overflow-wrap:anywhere}
+ .decisionTopic>span:first-child:after{width:24px}
+ .decision h4{font-size:18px;max-width:none;margin-top:.5em}
+ #timeline .decision p{line-height:1.8}
+ #timeline .decision button{min-height:40px}
+}
+/* The two examples lead to the decisions behind them. */
+.intro .introStory{max-width:min(41vw,640px);font-size:clamp(14px,1.19vw,21px);line-height:1.72}
+.introStory strong{display:block;font-size:1.19em;line-height:1.52;letter-spacing:-.022em;font-weight:600;color:var(--ink);margin-bottom:.35em;text-wrap:balance}
+.introStory a{display:block;width:fit-content;max-width:100%;color:#42415b;text-wrap:pretty;transition:color .2s}
+.introStory a:is(:focus-visible,:hover){color:var(--purple);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+@media(min-width:761px) and (max-aspect-ratio:11/10){.intro .introStory{max-width:43vw}}
+@media(max-width:760px){
+ .intro .introStory{max-width:100%;font-size:clamp(13px,3.48vw,16px);line-height:1.6}
+ .introStory strong{font-size:1.1em;margin-bottom:.25em}
+ .intro .actions{margin-top:1.7svh}
+}
+@media(max-width:760px) and (max-height:700px){
+ .intro .introStory{font-size:clamp(12px,3.38vw,14px);line-height:1.48}
+ .intro .actions{margin-top:1.1svh}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .intro .introStory{max-width:44vw;font-size:clamp(11px,2.9svh,14px);line-height:1.45}
+ .introStory strong{font-size:1.07em;margin-bottom:.17em}
+}
+@media(max-width:760px) and (max-height:615px) and (orientation:portrait){
+ .intro .introStory{line-height:1.38}
+ .introStory strong{font-size:1.03em;line-height:1.36}
+}
+@media(max-width:760px) and (max-height:360px) and (orientation:landscape){
+ .intro{top:calc(var(--head) + 3px);transform:none}
+ .intro h1{font-size:9svh;margin-block:1.1svh}
+ .intro .actions{gap:12px;white-space:nowrap;margin-top:6px}
+ .intro .actions .cta{gap:5px;padding:0 11px}
+ .intro .actions .plain{gap:5px}
+ .intro .introStory{max-width:100%;line-height:1.36}
+ .introStory strong{line-height:1.36}
+}

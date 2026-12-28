@@ -1,0 +1,114 @@
+#touch{display:block;appearance:none;touch-action:pan-y pinch-zoom;outline-offset:-6px;-webkit-touch-callout:none}
+#touch:focus-visible{outline:2px dotted #7563de;border-radius:12%}
+#hero.examining #touch{cursor:crosshair}
+#hubStage,#assembly,#hubStage canvas,#componentNote,#partDot{position:absolute;pointer-events:none;user-select:none}
+#hubStage,#assembly{inset:0;overflow:hidden}
+#hubStage canvas{display:block;max-width:none}
+#assembly{filter:drop-shadow(0 13px 12px #35234827)}
+#componentNote{width:min(44.5vw,700px);line-height:1.4}
+#componentNote:not([hidden]){display:flex;justify-content:center;align-items:center;gap:clamp(15px,1.46vw,26px)}
+#componentNote>div{flex:1;min-width:0;max-width:26em}
+#detailGlass{width:clamp(66px,min(6.8vw,10svh),116px);aspect-ratio:1;border-radius:50%;flex:none;background:linear-gradient(150deg,#e2dffa,#fff8fb);box-shadow:0 0 0 3px #fff9,0 10px 29px #3c1f5526}
+#partName{display:block;font-size:clamp(18px,1.54vw,30px);font-weight:600;letter-spacing:-.04em}
+#partUse{display:block;margin-top:4px;color:#47445c;font-size:clamp(14px,1.16vw,21px);text-wrap:pretty}
+#partDot{left:0;top:0;will-change:transform}
+#partDot:after{content:'';display:block;position:absolute;width:clamp(16px,1.64vw,30px);aspect-ratio:1;border:2px solid #ff7946;box-shadow:0 0 0 1.4px #ffffffe6,0 0 0 6px #ff904f25;translate:-50% -50%;border-radius:50%}
+#hero.examining .hint{color:var(--purple)}
+.hint{transition:opacity .2s}
+@media(max-width:760px) and (min-height:561px), (max-width:560px) and (orientation:portrait){
+ #componentNote{width:88vw}
+ #componentNote:not([hidden]){gap:4vw}
+ #detailGlass{width:clamp(52px,8.1svh,86px)}
+ #partName{font-size:clamp(16px,2.27svh,22px)}
+ #partUse{font-size:clamp(12px,1.7svh,16px);margin-top:2px}
+ #hero.examining .hint,#componentNote:not([hidden])~.hint{opacity:0}
+ #hero.examining #hubGuides:not([hidden])~#componentNote[hidden]~.hint{opacity:1;bottom:11.55%}
+ #hero.examining .hint svg{display:none}
+ #partDot:after{width:13px;border-width:1.5px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #partName{font-size:15px}#partUse{font-size:12px;line-height:1.27;margin-top:1px}
+ #detailGlass{width:44px}
+ #componentNote:not([hidden]){gap:12px}
+}
+#reel #belt .poster>small,#reel #belt .poster>b{opacity:var(--legend,1)}
+#reel #belt{top:51.3%;perspective:min(1490px,122vw)}
+#reel .gHead h2{font-size:min(5.35vw,7.55svh)}
+#workNum{letter-spacing:.03em;color:var(--purple)}
+#reel .poster{background:radial-gradient(ellipse at var(--glint) 0%,#ffffffd4,transparent 68%),linear-gradient(148deg,color-mix(in srgb,var(--tint) 13%,#fafaff),color-mix(in srgb,var(--tint) 16%,#f8f6ff));box-shadow:0 3px 6px #1d16320a,0 19px 42px -15px #27174c3d,inset 0 0 0 1px #ffffffa1}
+#reel .poster:after{opacity:.57}
+#reel .poster .payDial{inset:18% 11% auto;transform:perspective(48em) rotateY(-9deg) rotateX(5deg)}
+#reel .poster .paperStudy{transform:perspective(700px) rotateY(-15deg) rotateZ(-5deg) scale(.705);top:6.35%}
+#surfFlip{top:16%;left:11%;width:78%;height:65.5%;object-fit:cover;border-radius:5.8cqw;box-shadow:0 2.5cqw 6cqw #2115481a}
+#reel #belt .software img{width:87%;left:50%;border-radius:3cqw;border-color:#fff6}
+#reel #belt .loop img{height:66%}
+#reel #belt.dragging .poster img{scale:1}
+#reel .poster[aria-current=true]:hover img{scale:1.026}
+#reel #belt .poster b{font-size:6.95cqw}
+#reel #belt .poster.tower b{font-size:5.85cqw}
+#reel #belt .poster.software b{font-size:6.05cqw}
+#reel #under{width:min(62vw,810px);bottom:5.25%;gap:clamp(7px,1.24svh,15px)}
+#reel #open{font-size:clamp(17px,min(1.5vw,2.55svh),26px);letter-spacing:-.015em;font-weight:500;text-align:center;line-height:1.42;gap:.45em}
+#open svg{flex:none;width:1em;height:1em}
+#workPitch{text-wrap:balance}
+#reel #dots{padding:0}
+#dots button:before{height:4px;width:14px;border-radius:5px}
+#dots button[aria-pressed=true]:before{width:21px}
+#reel .slideArrows{bottom:5.25%}
+@media(max-width:760px) and (min-height:561px), (max-width:560px) and (orientation:portrait){
+ #reel #belt{top:49.5%;perspective:820px}
+ #reel .gHead h2{font-size:min(10vw,6svh)}
+ #reel #under{bottom:4.65%;width:90vw;gap:1.95svh}
+ #reel #open{font-size:clamp(14px,3.95vw,20px)}
+ #reel .slideArrows{bottom:calc(4.65% - 5px)}
+ #reel .poster .payDial{inset:19% 12% auto}
+}
+@media(max-height:680px) and (orientation:portrait){
+ #reel #under{bottom:2.9%;gap:1svh}#reel .slideArrows{bottom:calc(2.9% - 5px)}
+ #reel #open{font-size:13px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #reel .gHead h2{font-size:6svh}#reel .gHead .mono{display:none}
+ #reel #open{font-size:13px}#reel #under{gap:1px;bottom:2%}#reel #dots button{height:18px}
+ #reel .slideArrows{bottom:2%}
+}
+
+/* The same control opens and closes the device without a sustained press. */
+#hubToggle:not([hidden]){display:flex;align-items:center;justify-content:center;flex:none;gap:.48em;height:var(--ring);padding:0 1.08em;border:1px solid #5943c83d;border-radius:999px;color:var(--purple);background:#f5f2ffab;font-size:clamp(14px,1.02vw,18px);font-weight:500;white-space:nowrap}
+#hubToggle svg{width:1.25em;height:1.25em}
+#hubToggle[aria-expanded=true] path:first-child{transform:translateX(11px)}
+#hubToggle[aria-expanded=true] path:last-child{transform:translateX(-11px)}
+@media(hover:hover){#hubToggle:not([hidden]):hover{background:var(--purple);border-color:var(--purple);color:white}}
+@media(max-width:760px){
+ #hubToggle:not([hidden]){padding:0 .84em;font-size:13px;gap:.36em}
+}
+@media(max-width:365px){
+ #hubToggle svg{display:none}
+ #hubToggle:not([hidden]){padding:0 .75em}
+}
+
+/* Sensor Hub — hairline callouts drawn in the same CSS pixel space as the device. */
+#hubGuides,#hubGuides svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hubGuides{user-select:none;color:#43405d}
+#hubGuides svg{overflow:visible;fill:none;stroke-linecap:round}
+#hubGuides g{transition:opacity .19s ease}
+#hubGuides .contrast{stroke:#ffffffc2;stroke-width:1.5}
+#hubGuides .leader{stroke:#554d888c;stroke-width:.75}
+#hubGuides circle{fill:white;stroke:#413771;stroke-width:.64}
+#hubGuides .active .leader{stroke:var(--purple);stroke-width:1.45}
+#hubGuides .active circle{fill:#ff783d;stroke:white;stroke-width:1.15}
+#hubGuides.readingPart g:not(.active){opacity:.24}
+.hubLabel{position:absolute;display:flex;align-items:center;justify-content:center;translate:-50% -50%;min-width:3em;min-height:3em;line-height:1.22;letter-spacing:.01em;font-weight:400;color:inherit;white-space:nowrap;transition:color .19s}
+.hubLabel span{position:relative}
+.hubLabel span:before{content:"";position:absolute;top:100%;left:0;width:100%;height:1px;scale:0 1;transform-origin:center;background:currentColor;transition:scale .2s ease}
+.hubLabel.active,.hubLabel:focus-visible{color:#4829bc}
+.hubLabel.active span:before{scale:1 1}
+#hubGuides.tight~#partDot:after{width:13px;border-width:1.5px;box-shadow:0 0 0 1px #ffffffe6,0 0 0 3px #ff904f25}
+.still #hubGuides *{transition:none}
+@keyframes drawLeader{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes showLabel{from{opacity:0}to{opacity:1}}
+html:not(.still) #hubGuides:not([hidden]) path{stroke-dasharray:1 1;animation:drawLeader .35s var(--ease) both}
+html:not(.still) #hubGuides:not([hidden]) .hubLabel{animation:showLabel .22s .11s both}
+@media(max-width:600px) and (orientation:landscape){
+ #hubGuides .hubLabel{min-height:2em}
+}
